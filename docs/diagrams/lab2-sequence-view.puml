@@ -1,0 +1,32 @@
+@startuml
+!pragma layout smetana
+skinparam defaultFontName SansSerif
+skinparam shadowing false
+hide footbox
+title Просмотр и отказ в доступе — FR-6 / US-6, NFR-2
+actor "Пользователь" as User
+participant Frontend as UI
+participant NoteController as Controller
+participant "NoteFacadeImpl\nNoteService" as Service
+database "LectureNoteRepository\nPostgreSQL" as DB
+participant GlobalExceptionHandler as Handler
+User -> UI : открыть конспект
+UI -> Controller : GET /api/v1/notes/{id}\nBearer-токен
+note over UI, Controller
+  Токен проверяется фильтром безопасности.
+  Без авторизации запрос отклоняется с 401.
+end note
+Controller -> Service : getNoteById(id, currentUserId)
+Service -> DB : findByIdAndUserId(id, currentUserId)
+alt Свой неудалённый конспект
+  DB --> Service : LectureNote
+  Service --> Controller : NoteDetailDto
+  Controller --> UI : 200, JSON конспекта
+  UI --> User : название, состояние, доступные тексты
+else Чужой, удалённый или отсутствующий
+  DB --> Service : пустой результат
+  Service --> Handler : ResourceNotFoundException
+  Handler --> UI : 404, status / message / timestamp
+  UI --> User : сообщение об ошибке\nсодержимое конспекта не раскрывается
+end
+@enduml

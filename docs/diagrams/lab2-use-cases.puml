@@ -1,0 +1,29 @@
+@startuml
+!pragma layout smetana
+skinparam defaultFontName SansSerif
+skinparam shadowing false
+left to right direction
+title Варианты использования Autonotes
+actor "Посетитель" as Visitor
+actor "Пользователь" as User
+rectangle Autonotes {
+  usecase "FR-1 / US-1\nЗарегистрироваться" as Register
+  usecase "FR-2 / US-2\nВойти" as Login
+  usecase "FR-3 / US-3\nСоздать конспект" as Create
+  usecase "FR-4 / US-4\nПолучить OCR и summary" as Process
+  usecase "FR-5 / US-5\nПросмотреть свой список" as List
+  usecase "FR-6 / US-6\nОткрыть свой конспект" as View
+  usecase "FR-7 / US-7\nУдалить свой конспект" as Delete
+  usecase "FR-8 / US-8\nПосмотреть профиль" as Profile
+  usecase "FR-9 / US-9\nВосстановить конспект\n[следующая версия]" as Restore #EEEEEE
+}
+Visitor --> Register
+Visitor --> Login
+User --> Create
+User --> Process
+User --> List
+User --> View
+User --> Delete
+User --> Profile
+User ..> Restore : планируется
+@enduml

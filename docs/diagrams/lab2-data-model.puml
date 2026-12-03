@@ -1,0 +1,42 @@
+@startuml
+!pragma layout smetana
+skinparam defaultFontName SansSerif
+skinparam shadowing false
+hide methods
+title Предметная модель Autonotes — три сущности
+class "Пользователь (User)" as User {
+  id: Long
+  username: String
+  email: String
+  password: String [хеш]
+  createdAt: OffsetDateTime
+}
+class "Конспект (LectureNote)" as LectureNote {
+  id: Long
+  title: String
+  status: PROCESSING | COMPLETED | FAILED
+  recognizedText: Text
+  summaryText: Text
+  createdAt: OffsetDateTime
+  updatedAt: OffsetDateTime
+  deletedAt: OffsetDateTime?
+}
+class "Изображение конспекта (NoteImage)" as NoteImage {
+  id: Long
+  fileStoragePath: String
+  originalFileName: String
+  orderIndex: int
+  fileSizeBytes: long
+  createdAt: OffsetDateTime
+}
+User "1" -- "0..*" LectureNote : владеет
+LectureNote "1" *-- "1..*" NoteImage : содержит
+note bottom of User
+  password хранится в столбце password_hash.
+  В профиле и ответе конспекта он не возвращается.
+end note
+note bottom of NoteImage
+  Бинарные файлы хранятся в MinIO.
+  Модель показывает конспект после допустимой загрузки.
+end note
+@enduml
