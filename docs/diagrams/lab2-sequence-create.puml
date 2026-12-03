@@ -1,0 +1,44 @@
+@startuml
+!pragma layout smetana
+skinparam defaultFontName SansSerif
+skinparam shadowing false
+hide footbox
+title Создание и обработка — FR-3, FR-4 / US-3, US-4
+actor "Пользователь" as User
+participant Frontend as UI
+participant Backend as API
+database MinIO as Storage
+database PostgreSQL as DB
+participant "Outbox publisher" as Outbox
+queue RabbitMQ as Queue
+participant "ML worker" as ML
+participant "Ollama\nвнешний сервис" as Ollama
+User -> UI : название и изображения
+UI -> API : POST /api/v1/notes\nmultipart + токен
+API -> Storage : сохранить изображения
+Storage --> API : пути файлов
+group Одна транзакция БД
+  API -> DB : конспект PROCESSING, метаданные\nи OutboxEvent NOTE_CREATED
+end
+API --> UI : 201, ID и данные конспекта
+Outbox -> DB : прочитать непереданное событие
+Outbox -> Queue : задание обработки
+Queue -> ML : получить задание
+ML -> Storage : скачать изображения
+ML -> Ollama : OCR изображений
+Ollama --> ML : распознанный текст
+ML -> Ollama : составить summary
+Ollama --> ML : краткое содержание
+ML -> Queue : результат обработки
+Queue -> API : результат для ID конспекта
+API -> DB : COMPLETED и тексты
+UI -> API : GET /api/v1/notes/{id}
+API -> DB : поиск по ID и владельцу
+DB --> API : данные конспекта
+API --> UI : 200, COMPLETED и тексты
+UI --> User : результат обработки
+note over API, ML
+  Показана успешная обработка.
+  Отклонение загрузки и FAILED — на диаграмме деятельности.
+end note
+@enduml

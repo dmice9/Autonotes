@@ -1,0 +1,33 @@
+@startuml
+!pragma layout smetana
+skinparam defaultFontName SansSerif
+skinparam shadowing false
+title Создание и обработка конспекта — US-3, US-4, US-6
+start
+:Пользователь входит в приложение;
+:Указывает название и выбирает изображения;
+if (Данные допустимы?) then (нет)
+  :Показать ошибку загрузки;
+  :Конспект не создавать;
+  stop
+else (да)
+  :Сохранить изображения, конспект
+  и событие Outbox — FR-3;
+  :Вернуть ID и PROCESSING;
+endif
+fork
+  :Пользователь открывает запись — FR-6;
+  :Frontend опрашивает состояние;
+fork again
+  :Передать задание через RabbitMQ;
+  :ML worker получает изображения;
+  :Ollama распознаёт текст и делает summary;
+  if (Обработка успешна?) then (да)
+    :Сохранить тексты и COMPLETED — FR-4;
+  else (нет)
+    :Сохранить FAILED и описание сбоя;
+  endif
+end fork
+:Показать результат или ошибку обработки;
+stop
+@enduml

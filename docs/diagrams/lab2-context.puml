@@ -1,0 +1,19 @@
+@startuml
+!pragma layout smetana
+skinparam defaultFontName SansSerif
+skinparam shadowing false
+left to right direction
+title Autonotes — контекст системы
+actor "Посетитель" as Visitor
+actor "Пользователь" as User
+rectangle "Autonotes\nFrontend · Backend · ML worker\nPostgreSQL · MinIO · RabbitMQ" as System
+rectangle "Ollama\nвнешний сервис модели" as Ollama
+Visitor --> System : FR-1, FR-2\nрегистрация и вход
+User --> System : FR-3–FR-8\nсвои конспекты и профиль
+System --> Ollama : изображения для OCR\nтекст для краткого содержания
+Ollama --> System : распознанный текст\nи ответ модели
+note bottom of User
+  Посетитель и пользователь — состояния
+  авторизации одного человека.
+end note
+@enduml

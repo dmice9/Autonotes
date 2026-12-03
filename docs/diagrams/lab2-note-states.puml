@@ -1,0 +1,24 @@
+@startuml
+!pragma layout smetana
+skinparam defaultFontName SansSerif
+skinparam shadowing false
+title Жизненный цикл конспекта — FR-3, FR-4, FR-7
+state "Доступен владельцу\ndeleted_at = NULL" as Visible {
+  [*] --> PROCESSING : создание — FR-3
+  PROCESSING --> COMPLETED : успешный результат ML — FR-4
+  PROCESSING --> FAILED : сбой ML или таймаут — FR-4
+}
+state "Мягко удалён\ndeleted_at заполнен" as Deleted
+[*] --> Visible
+Visible --> Deleted : владелец удаляет — FR-7
+Deleted --> [*] : окончательная очистка\nпосле срока хранения
+note right of Visible
+  COMPLETED и FAILED — конечные состояния обработки.
+  Повторная обработка сейчас не предусмотрена.
+end note
+note right of Deleted
+  Удаление не является значением status.
+  Обычные запросы запись не возвращают.
+  Восстановление FR-9 пока не реализовано.
+end note
+@enduml
