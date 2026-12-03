@@ -182,7 +182,8 @@ services:
       elasticsearch:
         condition: service_healthy
     healthcheck:
-      test: ["CMD-SHELL", "curl -fsS http://localhost:9600/_node/pipelines | grep -q '\"status\":\"green\"'"]
+      # Filebeat нужен готовый приёмник Beats, а не HTTP API мониторинга.
+      test: ["CMD", "bash", "-c", "</dev/tcp/127.0.0.1/5044"]
       interval: 20s
       timeout: 10s
       retries: 15
