@@ -8,6 +8,7 @@ Autonotes создаёт конспекты из фотографий лекци
 
 - [Паспорт, команда, структура, карта функций, практики и план](docs/00-project.md).
 - [Требования, сценарии и модели системы — ЛР2](docs/01-requirements.md).
+- [Контракт получения конспекта — ЛР3](docs/interface-contract.md).
 - [Протокол проверок](docs/lab-1-verification.md) и [порядок сдачи](docs/lab-1-submission.md).
 - [ML-сервис](ml/docs/ML_SERVICE.md), [существующие LikeC4-модели](architecture/README.md), [контракт логирования](docs/logging-contract.md).
 - [История изменений](CHANGELOG.md).
