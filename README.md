@@ -128,6 +128,33 @@ docker compose --project-name autonotes down
 
 ## Инженерные проверки
 
+### Быстрые тесты контракта — ЛР4
+
+Нужен JDK 24 (`java -version`); Gradle и зависимости скачивает Wrapper. Docker, Ollama и работающие сервисы для этого набора не нужны.
+
+Если используется portable JDK на этом ПК, перед запуском в текущем PowerShell:
+
+```powershell
+$env:JAVA_HOME = Join-Path $env:LOCALAPPDATA 'AutonotesTools\jdk-24.0.2+12'
+$env:Path = "$env:JAVA_HOME\bin;$env:Path"
+java -version
+```
+
+Путь предполагает предварительно распакованный Temurin 24.0.2+12; для другого установленного JDK 24 укажите его каталог. Системные переменные менять не требуется.
+
+Из каталога `backend`:
+
+```powershell
+.\gradlew.bat test --tests "*NoteReadContractTest" --rerun-tasks --no-daemon
+.\gradlew.bat spotlessCheck --no-daemon
+```
+
+Если путь проекта на Windows содержит кириллицу, используйте [команды с внешним каталогом сборки](docs/04-testing.md#windows-и-кириллица-в-пути): иначе Gradle 8.14.3 может не найти классы тестов.
+
+На Linux: `./gradlew` вместо `.\gradlew.bat`. Результат — два успешных теста T-1/T-2 и проверка форматирования. Обычный HTML-отчёт находится в `backend/build/reports/tests/test/index.html`; при `buildOutputDir` — внутри выбранного каталога. [Данные и границы проверок](docs/04-testing.md).
+
+### Полные проверки компонентов
+
 В подготовленной среде соответствующего компонента:
 
 - Backend: предварительно собрать MinIO по `infrastructure/minio/README.md`; затем `cd backend` и `./gradlew build` (Windows: `gradlew.bat build`); интеграционные тесты требуют Docker.

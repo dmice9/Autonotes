@@ -15,6 +15,10 @@ group = "ru.mtuci"
 version = "0.0.1-SNAPSHOT"
 description = "AutonotesBackend"
 
+providers.gradleProperty("buildOutputDir").orNull?.let { outputDir ->
+    layout.buildDirectory.set(file(outputDir))
+}
+
 java {
     toolchain {
         languageVersion = JavaLanguageVersion.of(24)
