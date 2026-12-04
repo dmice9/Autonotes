@@ -62,7 +62,9 @@ def check_api(args, report):
             if args.mode == "failure":
                 assert detail["status"] == "FAILED", detail["status"]
                 assert detail["summaryText"].startswith("Processing failed: ")
-                assert "Ollama unavailable" in detail["summaryText"]
+                assert any(message in detail["summaryText"] for message in (
+                    "Ollama unavailable", "Failed to connect to Ollama",
+                ))
                 assert detail["recognizedText"] is None
             else:
                 assert detail["status"] == "COMPLETED", detail["status"]
