@@ -85,7 +85,19 @@ def check_texts(args, report):
     settings = Settings(OLLAMA_BASE_URL=args.ollama_url, OLLAMA_MODEL=args.model,
                         OLLAMA_ENABLE_SUMMARY=True, OLLAMA_TIMEOUT_SEC=args.timeout)
     # S3 is unused: these are summary-stage checks, not image processing.
-    processor = NoteProcessor(s3_client=object(), ollama_client=OllamaClient(settings), settings=settings)
+    class RecordingOllama(OllamaClient):
+        def chat_text(self, *call_args, **kwargs):
+            call = {}
+            report["runs"][-1].setdefault("modelCalls", []).append(call)
+            try:
+                result = super().chat_text(*call_args, **kwargs)
+                call["response"] = result
+                return result
+            except Exception as exc:
+                call["error"] = str(exc)
+                raise
+
+    processor = NoteProcessor(s3_client=object(), ollama_client=RecordingOllama(settings), settings=settings)
     cases = json.loads((ROOT / "tests/fixtures/summary-cases.json").read_text(encoding="utf-8"))
     report["cases"] = cases
     for case in cases:

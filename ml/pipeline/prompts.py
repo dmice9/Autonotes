@@ -40,9 +40,11 @@ SUMMARY_SYSTEM_PROMPT = (
 )
 
 SUMMARY_USER_TEMPLATE = (
-    "Make a concise summary of the source below in its main language. "
-    "Keep the original technical terms and their meanings.\n\n"
-    "<source>\n{recognized_text}\n</source>"
+    "<source>\n{recognized_text}\n</source>\n\n"
+    "Rewrite the source as concise Markdown bullet-point notes in its main language. "
+    "Combine related sentences and shorten wording. Retain every distinct key fact, "
+    "including purposes, consequences, numbers, conditions and negations. "
+    "Keep original technical terms. Do not copy the whole source. Return only the notes."
 )
 
 SUMMARY_RETRY_USER_TEMPLATE = (

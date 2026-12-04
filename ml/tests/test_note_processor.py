@@ -70,9 +70,17 @@ def test_t3_process_success_with_summary_enabled():
     assert result.summary_text == "## Summary\nKey points"
     ollama.chat_text.assert_called_once()
 
-@pytest.mark.parametrize("bad_summary", ["   ", "!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!", "Recognized lecture text",
-                                        "Не удалось составить конспект: недостаточно распознанного текста.",
-                                        "Error: service unavailable"])
+
+@pytest.mark.parametrize(
+    "bad_summary",
+    [
+        "   ",
+        "!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!",
+        "Recognized lecture text",
+        "Не удалось составить конспект: недостаточно распознанного текста.",
+        "Error: service unavailable",
+    ],
+)
 def test_t5_process_summary_failure_returns_failed(bad_summary):
     s3 = MagicMock()
     s3.download_objects.return_value = [_TINY_PNG]
@@ -195,8 +203,16 @@ def test_process_normalizes_matrix_single_slash_linebreak():
     assert result.status == "COMPLETED"
     assert result.recognized_text == r"\[\begin{pmatrix}a & b \\ c & d\end{pmatrix}\]"
 
-@pytest.mark.parametrize("bad_summary", ["Recognized lecture text", " ", "!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!",
-                                        "Не удалось составить конспект: недостаточно распознанного текста."])
+
+@pytest.mark.parametrize(
+    "bad_summary",
+    [
+        "Recognized lecture text",
+        " ",
+        "!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!",
+        "Не удалось составить конспект: недостаточно распознанного текста.",
+    ],
+)
 def test_t4_process_summary_retries_unusable_answer(bad_summary):
     s3 = MagicMock()
     s3.download_objects.return_value = [_TINY_PNG]
@@ -228,8 +244,13 @@ def test_t4_process_summary_retries_unusable_answer(bad_summary):
     assert all(call.kwargs["temperature"] == 0.0 for call in ollama.chat_text.call_args_list)
 
 
-@pytest.mark.parametrize("error", [OllamaServiceError("Ошибка Ollama: service unavailable"),
-                                  ConnectionError("Ollama unavailable: connection refused")])
+@pytest.mark.parametrize(
+    "error",
+    [
+        OllamaServiceError("Ошибка Ollama: service unavailable"),
+        ConnectionError("Ollama unavailable: connection refused"),
+    ],
+)
 @pytest.mark.parametrize("after_retry", [False, True])
 def test_t6_summary_service_failure_after_good_ocr(error, after_retry):
     s3 = MagicMock()
