@@ -1,6 +1,8 @@
 import base64
 from unittest.mock import MagicMock
 
+import pytest
+
 from ml.llm.exceptions import OllamaServiceError
 from ml.pipeline.note_processor import NoteProcessor
 from ml.schemas.events import NoteProcessingEvent
@@ -43,7 +45,7 @@ def test_process_success():
     ollama.chat_text.assert_not_called()
 
 
-def test_process_success_with_summary_enabled():
+def test_t3_process_success_with_summary_enabled():
     s3 = MagicMock()
     s3.download_objects.return_value = [_TINY_PNG]
 
@@ -68,13 +70,24 @@ def test_process_success_with_summary_enabled():
     assert result.summary_text == "## Summary\nKey points"
     ollama.chat_text.assert_called_once()
 
-def test_process_summary_failure_returns_explicit_message():
+
+@pytest.mark.parametrize(
+    "bad_summary",
+    [
+        "   ",
+        "!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!",
+        "Recognized lecture text",
+        "Не удалось составить конспект: недостаточно распознанного текста.",
+        "Error: service unavailable",
+    ],
+)
+def test_t5_process_summary_failure_returns_failed(bad_summary):
     s3 = MagicMock()
     s3.download_objects.return_value = [_TINY_PNG]
 
     ollama = MagicMock()
     ollama.chat_vision.return_value = "Recognized lecture text"
-    ollama.chat_text.return_value = "   "
+    ollama.chat_text.return_value = bad_summary
 
     processor = NoteProcessor(
         s3_client=s3,
@@ -89,10 +102,11 @@ def test_process_summary_failure_returns_explicit_message():
 
     result = processor.process(event)
 
-    assert result.status == "COMPLETED"
-    assert result.recognized_text == "Recognized lecture text"
-    assert result.summary_text == "Не удалось составить конспект: ошибка суммаризации."
-    assert result.summary_text != result.recognized_text
+    assert result.status == "FAILED"
+    assert result.recognized_text is None
+    assert result.summary_text is None
+    assert "Не удалось составить конспект" in result.error_message
+    assert ollama.chat_text.call_count == 2
 
 
 def test_process_fails_when_no_text_recognized():
@@ -189,14 +203,24 @@ def test_process_normalizes_matrix_single_slash_linebreak():
     assert result.status == "COMPLETED"
     assert result.recognized_text == r"\[\begin{pmatrix}a & b \\ c & d\end{pmatrix}\]"
 
-def test_process_summary_retries_when_first_answer_copies_ocr():
+
+@pytest.mark.parametrize(
+    "bad_summary",
+    [
+        "Recognized lecture text",
+        " ",
+        "!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!",
+        "Не удалось составить конспект: недостаточно распознанного текста.",
+    ],
+)
+def test_t4_process_summary_retries_unusable_answer(bad_summary):
     s3 = MagicMock()
     s3.download_objects.return_value = [_TINY_PNG]
 
     ollama = MagicMock()
     ollama.chat_vision.return_value = "Recognized lecture text"
     ollama.chat_text.side_effect = [
-        "Recognized lecture text",
+        bad_summary,
         "## Ключевые идеи\n- Краткий конспект",
     ]
 
@@ -217,3 +241,30 @@ def test_process_summary_retries_when_first_answer_copies_ocr():
     assert result.recognized_text == "Recognized lecture text"
     assert result.summary_text == "## Ключевые идеи\n- Краткий конспект"
     assert ollama.chat_text.call_count == 2
+    assert all(call.kwargs["temperature"] == 0.0 for call in ollama.chat_text.call_args_list)
+
+
+@pytest.mark.parametrize(
+    "error",
+    [
+        OllamaServiceError("Ошибка Ollama: service unavailable"),
+        ConnectionError("Ollama unavailable: connection refused"),
+    ],
+)
+@pytest.mark.parametrize("after_retry", [False, True])
+def test_t6_summary_service_failure_after_good_ocr(error, after_retry):
+    s3 = MagicMock()
+    s3.download_objects.return_value = [_TINY_PNG]
+    ollama = MagicMock()
+    ollama.chat_vision.return_value = "Recognized lecture text"
+    ollama.chat_text.side_effect = [" ", error] if after_retry else error
+    processor = NoteProcessor(s3, ollama, _settings(enable_summary=True))
+
+    result = processor.process(NoteProcessingEvent(note_id=17, bucket_name="b", file_paths=["page.png"]))
+
+    assert result.status == "FAILED"
+    assert result.error_message == str(error)
+    assert result.summary_text is None
+    assert result.recognized_text is None
+    ollama.chat_vision.assert_called_once()
+    assert ollama.chat_text.call_count == (2 if after_retry else 1)

@@ -4,7 +4,7 @@
 
 `GET /api/v1/notes/{id}` возвращает подробные данные своего конспекта. Операцию вызывает frontend при открытии страницы `/notes/{id}`; её можно вызвать и другим HTTP-клиентом.
 
-Связь с ЛР2: [FR-6 — просмотр конспекта](01-requirements.md#функциональные-требования), [US-6 — открытие своей записи](01-requirements.md#us-6-просмотр-конспекта--fr-6), [NFR-2 — ограничение доступа](01-requirements.md#ограничения). Требования подготовлены в [PR #9](https://github.com/dmice9/Autonotes/pull/9), который должен войти в `main` перед завершением ЛР3.
+Связь с ЛР2: [FR-6 — просмотр конспекта](01-requirements.md#функциональные-требования), [US-6 — открытие своей записи](01-requirements.md#us-6-просмотр-конспекта--fr-6), [NFR-2 — ограничение доступа](01-requirements.md#ограничения). Требования включены в `main` через [PR #9](https://github.com/dmice9/Autonotes/pull/9).
 
 Реализация:
 
@@ -62,6 +62,8 @@ HTTP `200`, `Content-Type: application/json`.
 
 `200` означает успешное получение данных. Завершение обработки определяется отдельно: `PROCESSING` — выполняется, `COMPLETED` — завершена, `FAILED` — произошёл сбой. При `PROCESSING` оба текста могут быть `null`; повторный GET может показать уже обновлённое состояние.
 
+По CR-1 summary сохраняет основной язык источника. Сбой суммаризации, в том числе два непригодных ответа модели, даёт `FAILED`, а не `COMPLETED` с текстом ошибки. Для своей FAILED-записи GET возвращает `200`, `recognizedText: null` и описание сбоя в `summaryText`. Поля ответа и правила владения не изменились.
+
 ## Характерная ошибка
 
 Авторизованный пользователь запрашивает существующий конспект другого владельца. Ответ — HTTP `404`, `Content-Type: application/json`. Данные чужого конспекта не возвращаются. Отсутствующая или мягко удалённая запись даёт ту же ошибку.
@@ -76,7 +78,7 @@ HTTP `200`, `Content-Type: application/json`.
 
 ## Пример 1. Свой конспект
 
-Фактические данные локальной проверки 03.12.2026: владелец `lab3_owner_feb116f73f`, его ID `7`, конспект № `7`, название `Lab 3 API contract`, файл `lecture.png` размером 51 725 байт.
+Фактические данные локальной проверки 04.12.2026 после CR-1: ID владельца `20`, конспект № `16`, название `Lab 5 e2e 1`, файл `lecture.png` размером 51 725 байт.
 
 В PowerShell переменные `$baseUrl`, `$noteId` и `$ownerToken` подготавливаются в последнем разделе. Используется `curl.exe`, чтобы избежать встроенного псевдонима `curl` в Windows PowerShell.
 
@@ -90,12 +92,12 @@ curl.exe -i "$baseUrl/api/v1/notes/$noteId" `
 
 ```json
 {
-  "id": 7,
-  "userId": 7,
-  "title": "Lab 3 API contract",
+  "id": 16,
+  "userId": 20,
+  "title": "Lab 5 e2e 1",
   "images": [
     {
-      "id": 7,
+      "id": 16,
       "originalFileName": "lecture.png",
       "orderIndex": 0,
       "fileSizeBytes": 51725
@@ -103,17 +105,17 @@ curl.exe -i "$baseUrl/api/v1/notes/$noteId" `
   ],
   "status": "COMPLETED",
   "recognizedText": "## DATABASE TRANSACTIONS\n\nA transaction groups several database operations.\n\nAtomicity means all operations succeed or none do.\n\nConsistency preserves the rules of the database.\n\nIsolation separates concurrent transactions.\n\nDurability keeps committed changes after restart.\n\nCOMMIT saves changes. ROLLBACK cancels changes.",
-  "summaryText": "### Ключевые идеи\n\n- **Транзакции**: Группируют несколько операций базы данных.\n- **Атомичность**: Все операции успешны или ни одна не.\n- **Синхронизация**: Сохраняет правила базы данных.\n- **Изоляция**: Разделяет одновременные транзакции.\n- **Дисперсность**: Сохраняет выполненные изменения после перезапуска.\n- **COMMIT**: Сохраняет изменения.\n- **ROLLBACK**: Отменяет изменения.\n\n### Выводы\n\nТранзакции включают в себя атомичность, синхронизацию, изоляцию, дисперсность, COMMIT и ROLLBACK.",
-  "createdAt": "2026-12-03T16:39:47.955948Z",
-  "updatedAt": "2026-12-03T16:39:54.253106Z"
+  "summaryText": "- **Atomicity**: Ensures all operations succeed or none do.\n- **Consistency**: Maintains database rules.\n- **Isolation**: Separates concurrent transactions.\n- **Durability**: Keeps committed changes after restart.\n- **COMMIT**: Saves changes.\n- **ROLLBACK**: Cancels changes.",
+  "createdAt": "2026-12-04T15:51:23.21438Z",
+  "updatedAt": "2026-12-04T15:51:25.942396Z"
 }
 ```
 
-Это пример фактического ответа, а не эталон качества summary: неверные термины «Синхронизация» и «Дисперсность» учтены в [#7](https://github.com/dmice9/Autonotes/issues/7). При повторении ID, даты и сгенерированный текст могут отличаться. Проверяем код `200`, совпадение ID и владельца, название, изображения и описанные типы полей; качество обработки проверяется отдельно по FR-4.
+Пример обновлён реальным ответом ЛР5. Исходный ответ ЛР3 с ошибочными терминами сохранён в [протоколе до/после](04-testing.md#лр5-проверка-cr-1). При повторении ID, даты и сгенерированный текст могут отличаться. Проверяем код `200`, совпадение ID и владельца, название, изображения и типы полей; качество обработки проверяется отдельно по FR-4.
 
 ## Пример 2. Чужой конспект
 
-Пользователь `lab3_other_a8c7f1381c` запрашивает тот же конспект № `7` со своим токеном:
+Пользователь `lab5_foreign_21c475a7` запрашивает тот же конспект № `16` со своим токеном:
 
 ```powershell
 curl.exe -i "$baseUrl/api/v1/notes/$noteId" `
@@ -126,12 +128,12 @@ curl.exe -i "$baseUrl/api/v1/notes/$noteId" `
 ```json
 {
   "status": 404,
-  "message": "Note not found with id: 7",
-  "timestamp": "2026-12-03T16:39:48.077Z"
+  "message": "Note not found with id: 16",
+  "timestamp": "2026-12-04T15:54:23.131Z"
 }
 ```
 
-`message` содержит запрошенный ID, `timestamp` меняется при каждом вызове. Название, изображения и тексты конспекта отсутствуют. После этого владелец по-прежнему получает запись с `200`.
+`message` содержит запрошенный ID, `timestamp` меняется при каждом вызове. Название, изображения и тексты конспекта отсутствуют. Чужой запрос не должен менять состояние записи и доступ владельца.
 
 ## Как повторить примеры
 

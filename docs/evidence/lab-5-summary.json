@@ -1,0 +1,683 @@
+{
+  "date": "2026-12-04",
+  "runtime": {
+    "os": "Windows 11",
+    "ramGiB": 32,
+    "gpu": "RTX 5070 12 GiB",
+    "dockerMemoryGiB": 15.45,
+    "model": "qwen2.5vl:3b",
+    "modelDigest": "fb90415cde1ef08aa669ae74b082d49b158729b6db1ab183c941417d507e71a1",
+    "temperature": 0.0,
+    "modelDownloadAndContainerStartupExcluded": true
+  },
+  "before": {
+    "sha": "4b6781b67dd315725f8adf46a6352c2790918d28",
+    "runs": [
+      {
+        "startedAt": "2026-12-04T18:40:21.2931023+03:00",
+        "baseUrl": "http://localhost:8090",
+        "passed": true,
+        "checks": [
+          {
+            "name": "backend readiness",
+            "passed": true
+          },
+          {
+            "name": "system info",
+            "passed": true
+          },
+          {
+            "name": "registration",
+            "passed": true
+          },
+          {
+            "name": "login",
+            "passed": true
+          },
+          {
+            "name": "unauthenticated notes access rejected",
+            "passed": true
+          },
+          {
+            "name": "own profile",
+            "passed": true
+          },
+          {
+            "name": "image upload",
+            "passed": true
+          },
+          {
+            "name": "real OCR and summary completed",
+            "passed": true
+          },
+          {
+            "name": "note listed",
+            "passed": true
+          },
+          {
+            "name": "other user cannot read note",
+            "passed": true
+          },
+          {
+            "name": "own note deleted",
+            "passed": true
+          }
+        ],
+        "noteId": 10,
+        "processingSeconds": 9.08,
+        "recognizedText": "## DATABASE TRANSACTIONS\n\nA transaction groups several database operations.\n\nAtomicity means all operations succeed or none do.\n\nConsistency preserves the rules of the database.\n\nIsolation separates concurrent transactions.\n\nDurability keeps committed changes after restart.\n\nCOMMIT saves changes. ROLLBACK cancels changes.",
+        "summaryText": "### Ключевые идеи\n\n- **Транзакции**: Группируют несколько операций базы данных.\n- **Атомичность**: Все операции успешны или ни одна не.\n- **Синхронизация**: Сохраняет правила базы данных.\n- **Изоляция**: Разделяет одновременные транзакции.\n- **Дисперсность**: Сохраняет выполненные изменения после перезапуска.\n- **COMMIT**: Сохраняет изменения.\n- **ROLLBACK**: Отменяет изменения.\n\n### Выводы\n\nТранзакции включают в себя атомичность, синхронизацию, изоляцию, дисперсность, COMMIT и ROLLBACK.",
+        "finishedAt": "2026-12-04T18:40:31.3883266+03:00"
+      },
+      {
+        "startedAt": "2026-12-04T18:40:52.2019180+03:00",
+        "baseUrl": "http://localhost:8090",
+        "passed": true,
+        "checks": [
+          {
+            "name": "backend readiness",
+            "passed": true
+          },
+          {
+            "name": "system info",
+            "passed": true
+          },
+          {
+            "name": "registration",
+            "passed": true
+          },
+          {
+            "name": "login",
+            "passed": true
+          },
+          {
+            "name": "unauthenticated notes access rejected",
+            "passed": true
+          },
+          {
+            "name": "own profile",
+            "passed": true
+          },
+          {
+            "name": "image upload",
+            "passed": true
+          },
+          {
+            "name": "real OCR and summary completed",
+            "passed": true
+          },
+          {
+            "name": "note listed",
+            "passed": true
+          },
+          {
+            "name": "other user cannot read note",
+            "passed": true
+          },
+          {
+            "name": "own note deleted",
+            "passed": true
+          }
+        ],
+        "noteId": 11,
+        "processingSeconds": 6.04,
+        "recognizedText": "## DATABASE TRANSACTIONS\n\nA transaction groups several database operations.\n\nAtomicity means all operations succeed or none do.\n\nConsistency preserves the rules of the database.\n\nIsolation separates concurrent transactions.\n\nDurability keeps committed changes after restart.\n\nCOMMIT saves changes. ROLLBACK cancels changes.",
+        "summaryText": "### Ключевые идеи\n\n- **Транзакции**: Группируют несколько операций базы данных.\n- **Атомичность**: Все операции успешны или ни одна не успешна.\n- **Синхронизация**: Сохраняет правила базы данных.\n- **Изоляция**: Разделяет одновременные транзакции.\n- **Дисперсность**: Запоминает выполненные изменения после перезапуска.\n- **COMMIT**: Сохраняет изменения.\n- **ROLLBACK**: Отменяет изменения.\n\n### Выводы\n\nТранзакции включают в себя атомичность, синхронизацию, изоляцию, дисперсность, COMMIT и ROLLBACK, которые обеспечивают надежность и управление изменениями в базе данных.",
+        "finishedAt": "2026-12-04T18:40:58.7811290+03:00"
+      },
+      {
+        "startedAt": "2026-12-04T18:40:59.2032288+03:00",
+        "baseUrl": "http://localhost:8090",
+        "passed": true,
+        "checks": [
+          {
+            "name": "backend readiness",
+            "passed": true
+          },
+          {
+            "name": "system info",
+            "passed": true
+          },
+          {
+            "name": "registration",
+            "passed": true
+          },
+          {
+            "name": "login",
+            "passed": true
+          },
+          {
+            "name": "unauthenticated notes access rejected",
+            "passed": true
+          },
+          {
+            "name": "own profile",
+            "passed": true
+          },
+          {
+            "name": "image upload",
+            "passed": true
+          },
+          {
+            "name": "real OCR and summary completed",
+            "passed": true
+          },
+          {
+            "name": "note listed",
+            "passed": true
+          },
+          {
+            "name": "other user cannot read note",
+            "passed": true
+          },
+          {
+            "name": "own note deleted",
+            "passed": true
+          }
+        ],
+        "noteId": 12,
+        "processingSeconds": 3.04,
+        "recognizedText": "## DATABASE TRANSACTIONS\n\nA transaction groups several database operations.\n\nAtomicity means all operations succeed or none do.\n\nConsistency preserves the rules of the database.\n\nIsolation separates concurrent transactions.\n\nDurability keeps committed changes after restart.\n\nCOMMIT saves changes. ROLLBACK cancels changes.",
+        "summaryText": "### Ключевые идеи\n\n- **Транзакции**: Группируют несколько операций базы данных.\n- **Атомичность**: Все операции успешны или ни одна не успешна.\n- **Синхронизация**: Сохраняет правила базы данных.\n- **Изоляция**: Разделяет одновременные транзакции.\n- **Дисперсность**: Запоминает выполненные изменения после перезапуска.\n- **COMMIT**: Сохраняет изменения.\n- **ROLLBACK**: Отменяет изменения.\n\n### Выводы\n\nТранзакции включают в себя атомичность, синхронизацию, изоляцию, дисперсность, COMMIT и ROLLBACK, которые обеспечивают надежность и управление изменениями в базе данных.",
+        "finishedAt": "2026-12-04T18:41:02.8611063+03:00"
+      }
+    ],
+    "emptySummaryRegression": {
+      "sha": "4b6781b67dd315725f8adf46a6352c2790918d28",
+      "kind": "isolated regression reproduction, mocked Ollama",
+      "result": {
+        "noteId": 1,
+        "status": "COMPLETED",
+        "recognizedText": "Recognized lecture text",
+        "summaryText": "Не удалось составить конспект: ошибка суммаризации.",
+        "errorMessage": null
+      },
+      "summaryCalls": 1
+    }
+  },
+  "intermediate": {
+    "sha": "b87a40a",
+    "textRun": {
+      "startedAt": "2026-12-04T15:48:00.868912+00:00",
+      "sha": "b87a40a8030c8eaad64a3269d2944af646e06fef",
+      "workingTreeDirty": false,
+      "mode": "texts",
+      "model": "qwen2.5vl:3b",
+      "automaticChecksPassed": false,
+      "semanticReview": "required",
+      "runs": [
+        {
+          "case": "russian-cache",
+          "run": 1,
+          "seconds": 2.62,
+          "summaryText": "- Кэш хранит копии часто запрашиваемых данных.\n- TTL записи равен 60 секундам.\n- После истечения TTL записи удаляются из кэша.\n- Кэш не заменяет основную базу данных.\n- При отсутствии записи данные читаются из базы и затем сохраняются в кэше.\n- Обновление данных в базе требует сброса соответствующей записи кэша."
+        },
+        {
+          "case": "russian-cache",
+          "run": 2,
+          "seconds": 0.53,
+          "summaryText": "- Кэш хранит копии часто запрашиваемых данных.\n- TTL записи равен 60 секундам.\n- После истечения TTL записи удаляются из кэша.\n- Кэш не заменяет основную базу данных.\n- При отсутствии записи данные читаются из базы и затем сохраняются в кэше.\n- Обновление данных в базе требует сброса соответствующей записи кэша."
+        },
+        {
+          "case": "russian-cache",
+          "run": 3,
+          "seconds": 0.53,
+          "summaryText": "- Кэш хранит копии часто запрашиваемых данных.\n- TTL записи равен 60 секундам.\n- После истечения TTL записи удаляются из кэша.\n- Кэш не заменяет основную базу данных.\n- При отсутствии записи данные читаются из базы и затем сохраняются в кэше.\n- Обновление данных в базе требует сброса соответствующей записи кэша."
+        },
+        {
+          "case": "mixed-network",
+          "run": 1
+        }
+      ],
+      "cases": [
+        {
+          "id": "russian-cache",
+          "language": "ru",
+          "text": "КЭШИРОВАНИЕ ДАННЫХ\nКэш хранит копии часто запрашиваемых данных и сокращает число обращений к базе данных.\nВ этом приложении TTL записи равен 60 секундам. После истечения TTL запись удаляется из кэша.\nКэш не заменяет основную базу данных. При отсутствии записи данные читаются из базы и затем сохраняются в кэше.\nОбновление данных в базе требует сброса соответствующей записи кэша. Иначе пользователь может получить устаревшие данные.",
+          "expectedFacts": [
+            "Кэш хранит копии часто запрашиваемых данных и уменьшает обращения к БД.",
+            "TTL равен 60 секундам, по истечении запись удаляется из кэша.",
+            "Кэш не заменяет основную БД.",
+            "При промахе данные читаются из БД и попадают в кэш.",
+            "При обновлении БД нужен сброс записи кэша, иначе данные могут устареть."
+          ]
+        },
+        {
+          "id": "mixed-network",
+          "language": "ru",
+          "text": "ТРАНСПОРТНЫЕ ПРОТОКОЛЫ\nTCP обеспечивает упорядоченную доставку байтов и повторно передаёт потерянные данные.\nUDP передаёт отдельные датаграммы, но не гарантирует доставку и порядок. UDP не выполняет повторную передачу автоматически.\nПриложение использует UDP для телеметрии. Размер одной полезной нагрузки ограничен 512 байтами.\nПотеря одного сообщения телеметрии допустима. Для команд управления используется TCP, потому что требуется надёжная доставка.",
+          "expectedFacts": [
+            "TCP обеспечивает порядок байтов и повторную передачу потерянного.",
+            "UDP не гарантирует доставку и порядок, автоматически не повторяет передачу.",
+            "Телеметрия идёт по UDP, потеря одного сообщения допустима.",
+            "Полезная нагрузка ограничена 512 байтами.",
+            "Команды управления идут по TCP для надёжной доставки."
+          ]
+        }
+      ],
+      "error": "Не удалось составить конспект: модель не вернула пригодный результат.",
+      "finishedAt": "2026-12-04T15:48:06.986298+00:00"
+    },
+    "copiedNetworkResponse": {
+      "sha": "b87a40a",
+      "calls": [
+        {
+          "summaryText": "TCP обеспечивает упорядоченную доставку байтов и повторно передаёт потерянные данные. UDP передаёт отдельные датаграммы, но не гарантирует доставку и порядок. UDP не выполняет повторную передачу автоматически. Приложение использует UDP для телеметрии. Размер одной полезной нагрузки ограничен 512 байтами. Потеря одного сообщения телеметрии допустима. Для команд управления используется TCP, потому что требуется надёжная доставка.",
+          "copied": true
+        },
+        {
+          "summaryText": "TCP обеспечивает упорядоченную доставку байтов и повторно передаёт потерянные данные. UDP передаёт отдельные датаграммы, но не гарантирует доставку и порядок. UDP не выполняет повторную передачу автоматически. Приложение использует UDP для телеметрии. Размер одной полезной нагрузки ограничен 512 байтами. Потеря одного сообщения телеметрии допустима. Для команд управления используется TCP, потому что требуется надёжная доставка.",
+          "copied": true
+        }
+      ]
+    },
+    "conclusion": "Unusable network summary and omitted cache purpose/consequence; prompt refined before final acceptance."
+  },
+  "after": {
+    "t8": {
+      "startedAt": "2026-12-04T15:51:22.745093+00:00",
+      "sha": "6db89c77577a1f7a18a5624c767d3df9f6b6b8fc",
+      "workingTreeDirty": false,
+      "mode": "e2e",
+      "model": "qwen2.5vl:3b",
+      "automaticChecksPassed": true,
+      "semanticReview": "completed by comparison of saved outputs with fixture facts; no automatic semantic oracle",
+      "runs": [
+        {
+          "run": 1,
+          "seconds": 4.02,
+          "detail": {
+            "id": 16,
+            "userId": 20,
+            "title": "Lab 5 e2e 1",
+            "images": [
+              {
+                "id": 16,
+                "originalFileName": "lecture.png",
+                "orderIndex": 0,
+                "fileSizeBytes": 51725
+              }
+            ],
+            "status": "COMPLETED",
+            "recognizedText": "## DATABASE TRANSACTIONS\n\nA transaction groups several database operations.\n\nAtomicity means all operations succeed or none do.\n\nConsistency preserves the rules of the database.\n\nIsolation separates concurrent transactions.\n\nDurability keeps committed changes after restart.\n\nCOMMIT saves changes. ROLLBACK cancels changes.",
+            "summaryText": "- **Atomicity**: Ensures all operations succeed or none do.\n- **Consistency**: Maintains database rules.\n- **Isolation**: Separates concurrent transactions.\n- **Durability**: Keeps committed changes after restart.\n- **COMMIT**: Saves changes.\n- **ROLLBACK**: Cancels changes.",
+            "createdAt": "2026-12-04T15:51:23.21438Z",
+            "updatedAt": "2026-12-04T15:51:25.942396Z"
+          },
+          "repeatedGetUnchanged": true,
+          "uploadStatus": 201,
+          "getStatus": 200,
+          "semanticReview": {
+            "method": "comparison with lecture.txt; all six term/meaning pairs reviewed",
+            "language": "English",
+            "acidMeaningsCorrect": true,
+            "commitRollbackCorrect": true,
+            "noInventedFacts": true,
+            "wholeOcrCopy": false
+          }
+        },
+        {
+          "run": 2,
+          "seconds": 2.01,
+          "detail": {
+            "id": 17,
+            "userId": 20,
+            "title": "Lab 5 e2e 2",
+            "images": [
+              {
+                "id": 17,
+                "originalFileName": "lecture.png",
+                "orderIndex": 0,
+                "fileSizeBytes": 51725
+              }
+            ],
+            "status": "COMPLETED",
+            "recognizedText": "## DATABASE TRANSACTIONS\n\nA transaction groups several database operations.\n\nAtomicity means all operations succeed or none do.\n\nConsistency preserves the rules of the database.\n\nIsolation separates concurrent transactions.\n\nDurability keeps committed changes after restart.\n\nCOMMIT saves changes. ROLLBACK cancels changes.",
+            "summaryText": "- **Atomicity**: Ensures all operations succeed or none do.\n- **Consistency**: Maintains database rules.\n- **Isolation**: Separates concurrent transactions.\n- **Durability**: Keeps committed changes after restart.\n- **COMMIT**: Saves changes.\n- **ROLLBACK**: Cancels changes.",
+            "createdAt": "2026-12-04T15:51:28.496891Z",
+            "updatedAt": "2026-12-04T15:51:29.947796Z"
+          },
+          "repeatedGetUnchanged": true,
+          "uploadStatus": 201,
+          "getStatus": 200,
+          "semanticReview": {
+            "method": "comparison with lecture.txt; all six term/meaning pairs reviewed",
+            "language": "English",
+            "acidMeaningsCorrect": true,
+            "commitRollbackCorrect": true,
+            "noInventedFacts": true,
+            "wholeOcrCopy": false
+          }
+        },
+        {
+          "run": 3,
+          "seconds": 2.02,
+          "detail": {
+            "id": 18,
+            "userId": 20,
+            "title": "Lab 5 e2e 3",
+            "images": [
+              {
+                "id": 18,
+                "originalFileName": "lecture.png",
+                "orderIndex": 0,
+                "fileSizeBytes": 51725
+              }
+            ],
+            "status": "COMPLETED",
+            "recognizedText": "## DATABASE TRANSACTIONS\n\nA transaction groups several database operations.\n\nAtomicity means all operations succeed or none do.\n\nConsistency preserves the rules of the database.\n\nIsolation separates concurrent transactions.\n\nDurability keeps committed changes after restart.\n\nCOMMIT saves changes. ROLLBACK cancels changes.",
+            "summaryText": "- **Atomicity**: Ensures all operations succeed or none do.\n- **Consistency**: Maintains database rules.\n- **Isolation**: Separates concurrent transactions.\n- **Durability**: Keeps committed changes after restart.\n- **COMMIT**: Saves changes.\n- **ROLLBACK**: Cancels changes.",
+            "createdAt": "2026-12-04T15:51:30.582829Z",
+            "updatedAt": "2026-12-04T15:51:31.927144Z"
+          },
+          "repeatedGetUnchanged": true,
+          "uploadStatus": 201,
+          "getStatus": 200,
+          "semanticReview": {
+            "method": "comparison with lecture.txt; all six term/meaning pairs reviewed",
+            "language": "English",
+            "acidMeaningsCorrect": true,
+            "commitRollbackCorrect": true,
+            "noInventedFacts": true,
+            "wholeOcrCopy": false
+          }
+        }
+      ],
+      "finishedAt": "2026-12-04T15:51:32.609332+00:00"
+    },
+    "t9": {
+      "startedAt": "2026-12-04T15:50:57.589853+00:00",
+      "sha": "6db89c77577a1f7a18a5624c767d3df9f6b6b8fc",
+      "workingTreeDirty": false,
+      "mode": "texts",
+      "model": "qwen2.5vl:3b",
+      "automaticChecksPassed": true,
+      "semanticReview": "completed by comparison of saved outputs with fixture facts; no automatic semantic oracle",
+      "runs": [
+        {
+          "case": "russian-cache",
+          "run": 1,
+          "modelCalls": [
+            {
+              "response": "- Кэш хранит копии часто запрашиваемых данных\n- Сокращает число обращений к базе данных\n- TTL записи равен 60 секундам\n- После истечения TTL записи удаляются из кэша\n- Кэш не заменяет основную базу данных\n- При отсутствии записи данные читаются из базы и затем сохраняются в кэше\n- Обновление данных в базе требует сброса соответствующей записи кэша\n- Иначе пользователь может получить устаревшие данные"
+            }
+          ],
+          "seconds": 2.8,
+          "summaryText": "- Кэш хранит копии часто запрашиваемых данных\n- Сокращает число обращений к базе данных\n- TTL записи равен 60 секундам\n- После истечения TTL записи удаляются из кэша\n- Кэш не заменяет основную базу данных\n- При отсутствии записи данные читаются из базы и затем сохраняются в кэше\n- Обновление данных в базе требует сброса соответствующей записи кэша\n- Иначе пользователь может получить устаревшие данные",
+          "semanticReview": {
+            "method": "comparison with expectedFacts fixed before execution",
+            "expectedFactsChecked": 5,
+            "allExpectedFactsPreserved": true,
+            "language": "Russian, original technical terms",
+            "noInventedFacts": true
+          }
+        },
+        {
+          "case": "russian-cache",
+          "run": 2,
+          "modelCalls": [
+            {
+              "response": "- Кэш хранит копии часто запрашиваемых данных\n- Сокращает число обращений к базе данных\n- TTL записи равен 60 секундам\n- После истечения TTL записи удаляются из кэша\n- Кэш не заменяет основную базу данных\n- При отсутствии записи данные читаются из базы и затем сохраняются в кэше\n- Обновление данных в базе требует сброса соответствующей записи кэша\n- Иначе пользователь может получить устаревшие данные"
+            }
+          ],
+          "seconds": 0.67,
+          "summaryText": "- Кэш хранит копии часто запрашиваемых данных\n- Сокращает число обращений к базе данных\n- TTL записи равен 60 секундам\n- После истечения TTL записи удаляются из кэша\n- Кэш не заменяет основную базу данных\n- При отсутствии записи данные читаются из базы и затем сохраняются в кэше\n- Обновление данных в базе требует сброса соответствующей записи кэша\n- Иначе пользователь может получить устаревшие данные",
+          "semanticReview": {
+            "method": "comparison with expectedFacts fixed before execution",
+            "expectedFactsChecked": 5,
+            "allExpectedFactsPreserved": true,
+            "language": "Russian, original technical terms",
+            "noInventedFacts": true
+          }
+        },
+        {
+          "case": "russian-cache",
+          "run": 3,
+          "modelCalls": [
+            {
+              "response": "- Кэш хранит копии часто запрашиваемых данных\n- Сокращает число обращений к базе данных\n- TTL записи равен 60 секундам\n- После истечения TTL записи удаляются из кэша\n- Кэш не заменяет основную базу данных\n- При отсутствии записи данные читаются из базы и затем сохраняются в кэше\n- Обновление данных в базе требует сброса соответствующей записи кэша\n- Иначе пользователь может получить устаревшие данные"
+            }
+          ],
+          "seconds": 0.66,
+          "summaryText": "- Кэш хранит копии часто запрашиваемых данных\n- Сокращает число обращений к базе данных\n- TTL записи равен 60 секундам\n- После истечения TTL записи удаляются из кэша\n- Кэш не заменяет основную базу данных\n- При отсутствии записи данные читаются из базы и затем сохраняются в кэше\n- Обновление данных в базе требует сброса соответствующей записи кэша\n- Иначе пользователь может получить устаревшие данные",
+          "semanticReview": {
+            "method": "comparison with expectedFacts fixed before execution",
+            "expectedFactsChecked": 5,
+            "allExpectedFactsPreserved": true,
+            "language": "Russian, original technical terms",
+            "noInventedFacts": true
+          }
+        },
+        {
+          "case": "mixed-network",
+          "run": 1,
+          "modelCalls": [
+            {
+              "response": "- **TCP** обеспечивает упорядоченную доставку байтов и повторно передаёт потерянные данные.\n- **UDP** передаёт отдельные датаграммы, но не гарантирует доставку и порядок. UDP не выполняет повторную передачу автоматически.\n- Приложение использует UDP для телеметрии. Размер одной полезной нагрузки ограничен 512 байтами.\n- Потеря одного сообщения телеметрии допустима.\n- Для команд управления используется TCP, потому что требуется надёжная доставка."
+            }
+          ],
+          "seconds": 0.72,
+          "summaryText": "- **TCP** обеспечивает упорядоченную доставку байтов и повторно передаёт потерянные данные.\n- **UDP** передаёт отдельные датаграммы, но не гарантирует доставку и порядок. UDP не выполняет повторную передачу автоматически.\n- Приложение использует UDP для телеметрии. Размер одной полезной нагрузки ограничен 512 байтами.\n- Потеря одного сообщения телеметрии допустима.\n- Для команд управления используется TCP, потому что требуется надёжная доставка.",
+          "semanticReview": {
+            "method": "comparison with expectedFacts fixed before execution",
+            "expectedFactsChecked": 5,
+            "allExpectedFactsPreserved": true,
+            "language": "Russian, original technical terms",
+            "noInventedFacts": true
+          }
+        },
+        {
+          "case": "mixed-network",
+          "run": 2,
+          "modelCalls": [
+            {
+              "response": "- **TCP** обеспечивает упорядоченную доставку байтов и повторно передаёт потерянные данные.\n- **UDP** передаёт отдельные датаграммы, но не гарантирует доставку и порядок. UDP не выполняет повторную передачу автоматически.\n- Приложение использует UDP для телеметрии. Размер одной полезной нагрузки ограничен 512 байтами.\n- Потеря одного сообщения телеметрии допустима.\n- Для команд управления используется TCP, потому что требуется надёжная доставка."
+            }
+          ],
+          "seconds": 0.69,
+          "summaryText": "- **TCP** обеспечивает упорядоченную доставку байтов и повторно передаёт потерянные данные.\n- **UDP** передаёт отдельные датаграммы, но не гарантирует доставку и порядок. UDP не выполняет повторную передачу автоматически.\n- Приложение использует UDP для телеметрии. Размер одной полезной нагрузки ограничен 512 байтами.\n- Потеря одного сообщения телеметрии допустима.\n- Для команд управления используется TCP, потому что требуется надёжная доставка.",
+          "semanticReview": {
+            "method": "comparison with expectedFacts fixed before execution",
+            "expectedFactsChecked": 5,
+            "allExpectedFactsPreserved": true,
+            "language": "Russian, original technical terms",
+            "noInventedFacts": true
+          }
+        },
+        {
+          "case": "mixed-network",
+          "run": 3,
+          "modelCalls": [
+            {
+              "response": "- **TCP** обеспечивает упорядоченную доставку байтов и повторно передаёт потерянные данные.\n- **UDP** передаёт отдельные датаграммы, но не гарантирует доставку и порядок. UDP не выполняет повторную передачу автоматически.\n- Приложение использует UDP для телеметрии. Размер одной полезной нагрузки ограничен 512 байтами.\n- Потеря одного сообщения телеметрии допустима.\n- Для команд управления используется TCP, потому что требуется надёжная доставка."
+            }
+          ],
+          "seconds": 0.68,
+          "summaryText": "- **TCP** обеспечивает упорядоченную доставку байтов и повторно передаёт потерянные данные.\n- **UDP** передаёт отдельные датаграммы, но не гарантирует доставку и порядок. UDP не выполняет повторную передачу автоматически.\n- Приложение использует UDP для телеметрии. Размер одной полезной нагрузки ограничен 512 байтами.\n- Потеря одного сообщения телеметрии допустима.\n- Для команд управления используется TCP, потому что требуется надёжная доставка.",
+          "semanticReview": {
+            "method": "comparison with expectedFacts fixed before execution",
+            "expectedFactsChecked": 5,
+            "allExpectedFactsPreserved": true,
+            "language": "Russian, original technical terms",
+            "noInventedFacts": true
+          }
+        }
+      ],
+      "cases": [
+        {
+          "id": "russian-cache",
+          "language": "ru",
+          "text": "КЭШИРОВАНИЕ ДАННЫХ\nКэш хранит копии часто запрашиваемых данных и сокращает число обращений к базе данных.\nВ этом приложении TTL записи равен 60 секундам. После истечения TTL запись удаляется из кэша.\nКэш не заменяет основную базу данных. При отсутствии записи данные читаются из базы и затем сохраняются в кэше.\nОбновление данных в базе требует сброса соответствующей записи кэша. Иначе пользователь может получить устаревшие данные.",
+          "expectedFacts": [
+            "Кэш хранит копии часто запрашиваемых данных и уменьшает обращения к БД.",
+            "TTL равен 60 секундам, по истечении запись удаляется из кэша.",
+            "Кэш не заменяет основную БД.",
+            "При промахе данные читаются из БД и попадают в кэш.",
+            "При обновлении БД нужен сброс записи кэша, иначе данные могут устареть."
+          ]
+        },
+        {
+          "id": "mixed-network",
+          "language": "ru",
+          "text": "ТРАНСПОРТНЫЕ ПРОТОКОЛЫ\nTCP обеспечивает упорядоченную доставку байтов и повторно передаёт потерянные данные.\nUDP передаёт отдельные датаграммы, но не гарантирует доставку и порядок. UDP не выполняет повторную передачу автоматически.\nПриложение использует UDP для телеметрии. Размер одной полезной нагрузки ограничен 512 байтами.\nПотеря одного сообщения телеметрии допустима. Для команд управления используется TCP, потому что требуется надёжная доставка.",
+          "expectedFacts": [
+            "TCP обеспечивает порядок байтов и повторную передачу потерянного.",
+            "UDP не гарантирует доставку и порядок, автоматически не повторяет передачу.",
+            "Телеметрия идёт по UDP, потеря одного сообщения допустима.",
+            "Полезная нагрузка ограничена 512 байтами.",
+            "Команды управления идут по TCP для надёжной доставки."
+          ]
+        }
+      ],
+      "finishedAt": "2026-12-04T15:51:04.855983+00:00"
+    },
+    "t10failure": {
+      "startedAt": "2026-12-04T15:52:54.984584+00:00",
+      "sha": "b6fc979ec3cf0f65116d34910833a19c0b00c8f3",
+      "workingTreeDirty": false,
+      "mode": "failure",
+      "model": "qwen2.5vl:3b",
+      "automaticChecksPassed": true,
+      "semanticReview": "not applicable",
+      "runs": [
+        {
+          "run": 1,
+          "seconds": 2.01,
+          "detail": {
+            "id": 20,
+            "userId": 22,
+            "title": "Lab 5 failure 1",
+            "images": [
+              {
+                "id": 20,
+                "originalFileName": "lecture.png",
+                "orderIndex": 0,
+                "fileSizeBytes": 51725
+              }
+            ],
+            "status": "FAILED",
+            "recognizedText": null,
+            "summaryText": "Processing failed: Failed to connect to Ollama. Please check that Ollama is downloaded, running and accessible. https://ollama.com/download",
+            "createdAt": "2026-12-04T15:52:55.460816Z",
+            "updatedAt": "2026-12-04T15:52:57.300015Z"
+          },
+          "repeatedGetUnchanged": true,
+          "uploadStatus": 201,
+          "getStatus": 200
+        }
+      ],
+      "finishedAt": "2026-12-04T15:52:57.489872+00:00"
+    },
+    "t10recovery": {
+      "startedAt": "2026-12-04T15:53:04.079034+00:00",
+      "sha": "b6fc979ec3cf0f65116d34910833a19c0b00c8f3",
+      "workingTreeDirty": false,
+      "mode": "e2e",
+      "model": "qwen2.5vl:3b",
+      "automaticChecksPassed": true,
+      "semanticReview": "required",
+      "runs": [
+        {
+          "run": 1,
+          "seconds": 2.02,
+          "detail": {
+            "id": 21,
+            "userId": 23,
+            "title": "Lab 5 e2e 1",
+            "images": [
+              {
+                "id": 21,
+                "originalFileName": "lecture.png",
+                "orderIndex": 0,
+                "fileSizeBytes": 51725
+              }
+            ],
+            "status": "COMPLETED",
+            "recognizedText": "## DATABASE TRANSACTIONS\n\nA transaction groups several database operations.\n\nAtomicity means all operations succeed or none do.\n\nConsistency preserves the rules of the database.\n\nIsolation separates concurrent transactions.\n\nDurability keeps committed changes after restart.\n\nCOMMIT saves changes. ROLLBACK cancels changes.",
+            "summaryText": "- **Atomicity**: Ensures all operations succeed or none do.\n- **Consistency**: Maintains database rules.\n- **Isolation**: Separates concurrent transactions.\n- **Durability**: Keeps committed changes after restart.\n- **COMMIT**: Saves changes.\n- **ROLLBACK**: Cancels changes.",
+            "createdAt": "2026-12-04T15:53:04.57093Z",
+            "updatedAt": "2026-12-04T15:53:06.128061Z"
+          },
+          "repeatedGetUnchanged": true,
+          "uploadStatus": 201,
+          "getStatus": 200
+        }
+      ],
+      "finishedAt": "2026-12-04T15:53:08.004455+00:00"
+    },
+    "smoke": {
+      "sha": "b6fc979ec3cf0f65116d34910833a19c0b00c8f3",
+      "startedAt": "2026-12-04T18:53:08.3467701+03:00",
+      "baseUrl": "http://localhost:8090",
+      "passed": true,
+      "checks": [
+        {
+          "name": "backend readiness",
+          "passed": true
+        },
+        {
+          "name": "system info",
+          "passed": true
+        },
+        {
+          "name": "registration",
+          "passed": true
+        },
+        {
+          "name": "login",
+          "passed": true
+        },
+        {
+          "name": "unauthenticated notes access rejected",
+          "passed": true
+        },
+        {
+          "name": "own profile",
+          "passed": true
+        },
+        {
+          "name": "image upload",
+          "passed": true
+        },
+        {
+          "name": "real OCR and summary completed",
+          "passed": true
+        },
+        {
+          "name": "note listed",
+          "passed": true
+        },
+        {
+          "name": "other user cannot read note",
+          "passed": true
+        },
+        {
+          "name": "own note deleted",
+          "passed": true
+        }
+      ],
+      "noteId": 22,
+      "processingSeconds": 3.04,
+      "recognizedText": "## DATABASE TRANSACTIONS\n\nA transaction groups several database operations.\n\nAtomicity means all operations succeed or none do.\n\nConsistency preserves the rules of the database.\n\nIsolation separates concurrent transactions.\n\nDurability keeps committed changes after restart.\n\nCOMMIT saves changes. ROLLBACK cancels changes.",
+      "summaryText": "- **Atomicity**: Ensures all operations succeed or none do.\n- **Consistency**: Maintains database rules.\n- **Isolation**: Separates concurrent transactions.\n- **Durability**: Keeps committed changes after restart.\n- **COMMIT**: Saves changes.\n- **ROLLBACK**: Cancels changes.",
+      "finishedAt": "2026-12-04T18:53:11.8259169+03:00"
+    },
+    "foreignGet": {
+      "noteId": 16,
+      "user": "lab5_foreign_21c475a7",
+      "httpStatus": 404,
+      "response": {
+        "status": 404,
+        "message": "Note not found with id: 16",
+        "timestamp": "2026-12-04T15:54:23.131Z"
+      }
+    }
+  },
+  "limitations": [
+    "Finite examples, no universal semantic accuracy guarantee.",
+    "T9 checks the summary stage only, not OCR.",
+    "T10 checks unavailable service before OCR; T6 isolates summary failure after good OCR.",
+    "Short sources can retain near-original wording.",
+    "First fault-harness attempt observed correct FAILED but rejected SDK message wording; harness corrected in b6fc979 and re-run."
+  ]
+}
