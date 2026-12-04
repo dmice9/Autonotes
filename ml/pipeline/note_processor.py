@@ -26,7 +26,13 @@ from ml.settings import Settings
 from ml.storage.s3_client import S3Client
 
 logger = logging.getLogger(__name__)
-_SUMMARY_FALLBACK_MESSAGE = "Не удалось составить конспект: ошибка суммаризации."
+_SUMMARY_FAILURE_MESSAGE = "Не удалось составить конспект: модель не вернула пригодный результат."
+_SUMMARY_ERROR_RE = re.compile(
+    r"^\s*(?:не удалось составить конспект|недостаточно распознанного текста|"
+    r"processing failed\s*:|ollama unavailable\s*:|error\s*:|"
+    r"(?:i (?:am unable to|cannot)|unable to|failed to) (?:generate|create|summarize))",
+    flags=re.IGNORECASE,
+)
 
 _LATEX_SIGNAL_RE = re.compile(
     r"(\\(frac|sqrt|sum|int|lim|cdot|times|alpha|beta|gamma|delta|theta|pi|sin|cos|tan|log|ln)\b|\\begin\{[^}]+\}|\\end\{[^}]+\}|[A-Za-z0-9]\s*=\s*[A-Za-z0-9\\]|[A-Za-z0-9]\s*[\^_]\s*\{[^}]+\})"
@@ -189,32 +195,24 @@ class NoteProcessor:
         if not self._settings.ollama_enable_summary:
             return recognized_text
 
-        try:
-            user_prompt = SUMMARY_USER_TEMPLATE.format(recognized_text=recognized_text)
+        for template in (SUMMARY_USER_TEMPLATE, SUMMARY_RETRY_USER_TEMPLATE):
             summary = self._ensure_math_delimiters(
                 self._ollama.chat_text(
-                    user_prompt,
+                    template.format(recognized_text=recognized_text),
                     system_prompt=SUMMARY_SYSTEM_PROMPT,
                     temperature=0.0,
                 )
             )
 
-            if self._looks_like_copied_ocr(summary, recognized_text):
-                retry_prompt = SUMMARY_RETRY_USER_TEMPLATE.format(recognized_text=recognized_text)
-                summary = self._ensure_math_delimiters(
-                    self._ollama.chat_text(
-                        retry_prompt,
-                        system_prompt=SUMMARY_SYSTEM_PROMPT,
-                        temperature=0.0,
-                    )
-                )
-        except (OllamaServiceError, ConnectionError) as exc:
-            logger.warning("Summary generation failed: %s", exc)
-            return _SUMMARY_FALLBACK_MESSAGE
+            if (
+                validate_ocr_text(summary) is None
+                and not _SUMMARY_ERROR_RE.search(summary)
+                and not self._looks_like_copied_ocr(summary, recognized_text)
+            ):
+                return summary
+            logger.warning("Unusable summary; retry budget is limited to two calls")
 
-        if validate_ocr_text(summary) or self._looks_like_copied_ocr(summary, recognized_text):
-            return _SUMMARY_FALLBACK_MESSAGE
-        return summary
+        raise OllamaServiceError(_SUMMARY_FAILURE_MESSAGE)
 
     @staticmethod
     def _looks_like_copied_ocr(summary: str, recognized_text: str) -> bool:

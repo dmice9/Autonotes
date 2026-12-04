@@ -6,6 +6,7 @@ import static org.awaitility.Awaitility.await;
 import java.time.Duration;
 import java.util.concurrent.TimeUnit;
 import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.amqp.rabbit.core.RabbitTemplate;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -70,6 +71,38 @@ class NoteResultIntegrationTest extends BaseIntegrationTest {
 
                     assertThat(updatedNote.getStatus()).isEqualTo(NoteStatus.COMPLETED);
                     assertThat(updatedNote.getRecognizedText()).isEqualTo("# Success\nText recognized.");
+                });
+    }
+
+    @Test
+    @DisplayName("T-7: ошибка ML сохраняется как FAILED без успешного конспекта")
+    void shouldPersistFailure_WhenMlSummaryFailed() {
+        User user = userRepository.save(User.builder()
+                .username("failed_summary_user")
+                .email("failed_summary@test.com")
+                .password("pass")
+                .build());
+        LectureNote note = noteRepository.save(LectureNote.builder()
+                .user(user)
+                .title("Summary failure")
+                .status(NoteStatus.PROCESSING)
+                .build());
+        String error = "Не удалось составить конспект: модель не вернула пригодный результат.";
+        NoteResultDto result = NoteResultDto.builder()
+                .noteId(note.getId())
+                .status("FAILED")
+                .errorMessage(error)
+                .build();
+
+        rabbitTemplate.convertAndSend(RabbitMqConfig.EXCHANGE_NOTES, RabbitMqConfig.ROUTING_KEY_RESULTS, result);
+
+        await().atMost(10, TimeUnit.SECONDS)
+                .pollInterval(Duration.ofMillis(500))
+                .untilAsserted(() -> {
+                    LectureNote stored = noteRepository.findById(note.getId()).orElseThrow();
+                    assertThat(stored.getStatus()).isEqualTo(NoteStatus.FAILED);
+                    assertThat(stored.getRecognizedText()).isNull();
+                    assertThat(stored.getSummaryText()).isEqualTo("Processing failed: " + error);
                 });
     }
 }
