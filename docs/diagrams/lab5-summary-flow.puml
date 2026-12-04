@@ -1,0 +1,45 @@
+@startuml
+!pragma layout smetana
+skinparam defaultFontName SansSerif
+skinparam shadowing false
+skinparam componentStyle rectangle
+top to bottom direction
+title CR-1: обработка конспекта — FR-4 / US-4
+actor "Пользователь" as User
+component "Frontend\nзагрузка, polling, ошибка" as UI
+component "Backend\nNoteController / NoteService" as API
+database "PostgreSQL\nLectureNote, NoteImage, OutboxEvent" as DB
+database "MinIO\nизображения" as Storage
+queue "RabbitMQ\nзадания и результаты" as Queue
+package "ML worker" {
+  component "consumer.py\nполучение задания" as Consumer
+  component "OCR\n_recognize_text_with_fallbacks" as OCR
+  component "Summary\nпромпты, _summarize\nмаксимум 2 вызова" as Summary #FFE0B2
+  component "process\nCOMPLETED или FAILED\nбез ложного успеха" as Result #FFE0B2
+}
+component "Ollama (внешний сервис)\nqwen2.5vl:3b" as Model
+User --> UI : название и файл
+UI --> API : POST /notes; GET /notes/{id}
+API --> DB : запись PROCESSING и Outbox\nчтение по владельцу; результат
+API --> Storage : сохранить файл
+API --> Queue : Outbox publisher
+Queue --> Consumer : задание
+Consumer --> OCR : NoteProcessor.process
+OCR --> Storage : скачать файл
+OCR --> Model : изображение → OCR
+OCR --> Summary : пригодный OCR
+Summary --> Model : текст → краткое содержание
+Summary --> Result : пригодный ответ или ошибка
+OCR --> Result : ошибка OCR
+Result --> Queue : NoteResultDto\nCOMPLETED + тексты / FAILED + errorMessage
+Queue --> API : processCompletion
+note bottom of Summary
+  Изменено: язык источника, термины,
+  числа, отрицания; один повтор.
+  Сетевой сбой сразу передаётся в process.
+end note
+note bottom of API
+  GET своей FAILED-записи: HTTP 200.
+  Данные и формат API не меняются.
+end note
+@enduml
