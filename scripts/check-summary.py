@@ -30,7 +30,7 @@ def request(client, method, path, expected=200, **kwargs):
 
 
 def check_api(args, report):
-    with httpx.Client(base_url=args.base_url, timeout=40) as client:
+    with httpx.Client(base_url=args.base_url, timeout=40, trust_env=False) as client:
         name = "lab5_" + uuid.uuid4().hex[:12]
         password = uuid.uuid4().hex + "!Aa9"
         auth = request(client, "POST", "/api/v1/auth/register", 201,
