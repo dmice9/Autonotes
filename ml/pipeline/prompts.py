@@ -42,9 +42,10 @@ SUMMARY_SYSTEM_PROMPT = (
 SUMMARY_USER_TEMPLATE = (
     "<source>\n{recognized_text}\n</source>\n\n"
     "Rewrite the source as concise Markdown bullet-point notes in its main language. "
-    "Combine related sentences and shorten wording. Retain every distinct key fact, "
-    "including purposes, consequences, numbers, conditions and negations. "
-    "Keep original technical terms. Do not copy the whole source. Return only the notes."
+    "Each numbered source item may contain several facts: preserve all of them. "
+    "Shorten wording and combine repetition; do not shorten by deleting factual statements. "
+    "Keep purposes, consequences, numbers, conditions, negations and original technical terms. "
+    "Do not copy the whole source. Return only the notes, without source item numbers."
 )
 
 SUMMARY_RETRY_USER_TEMPLATE = (
@@ -52,5 +53,6 @@ SUMMARY_RETRY_USER_TEMPLATE = (
     "Return a readable concise Markdown summary in the source's main language. "
     "Shorten wording, keep every distinct key fact, original technical terms, "
     "numbers and negations. Do not output an error message or copy the whole source.\n\n"
+    "Do not omit facts within a numbered source item. Omit only the added source item numbers.\n\n"
     "<source>\n{recognized_text}\n</source>"
 )

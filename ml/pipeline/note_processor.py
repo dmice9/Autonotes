@@ -198,10 +198,13 @@ class NoteProcessor:
         if not self._settings.ollama_enable_summary:
             return recognized_text
 
+        source_items = "\n".join(
+            f"[{index}] {line}" for index, line in enumerate(recognized_text.splitlines(), start=1) if line.strip()
+        )
         for template in (SUMMARY_USER_TEMPLATE, SUMMARY_RETRY_USER_TEMPLATE):
             summary = self._ensure_math_delimiters(
                 self._ollama.chat_text(
-                    template.format(recognized_text=recognized_text),
+                    template.format(recognized_text=source_items),
                     system_prompt=SUMMARY_SYSTEM_PROMPT,
                     temperature=0.0,
                 )
