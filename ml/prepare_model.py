@@ -29,6 +29,7 @@ def main():
             with client.stream("POST", "/api/pull", json={"name": model, "stream": True}, timeout=120) as stream:
                 stream.raise_for_status()
                 last_status = None
+                last_progress = -1
                 for line in stream.iter_lines():
                     if time.monotonic() >= deadline:
                         raise TimeoutError("Model download exceeded preparation time budget")
@@ -41,6 +42,11 @@ def main():
                     if status != last_status:
                         print(status, flush=True)
                         last_status = status
+                    if event.get("total") and event.get("completed"):
+                        progress = int(10 * event["completed"] / event["total"])
+                        if progress != last_progress:
+                            print(f"Download: {min(progress * 10, 100)}%", flush=True)
+                            last_progress = progress
         response = client.get("/api/tags")
         response.raise_for_status()
         if model not in {m["name"] for m in response.json().get("models", [])}:

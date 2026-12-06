@@ -8,12 +8,12 @@ permissions:
 jobs:
   contract-tests:
     runs-on: ubuntu-latest
-    env:
-      TEST_REPORT_DIR: ${{ runner.temp }}/autonotes-contract
     steps:
       - uses: actions/checkout@v4
       - name: Prepare settings
-        run: cp .env.example .env
+        run: |
+          cp .env.example .env
+          echo "TEST_REPORT_DIR=$RUNNER_TEMP/autonotes-contract" >> "$GITHUB_ENV"
       - name: Validate Compose
         run: docker compose config --quiet
       - name: Run T-1 and T-2
@@ -44,5 +44,5 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: note-read-contract-tests
-          path: ${{ runner.temp }}/autonotes-contract/
+          path: ${{ env.TEST_REPORT_DIR }}/
           if-no-files-found: warn

@@ -2,6 +2,8 @@ name: autonotes
 
 x-ollama-common: &ollama-common
   image: ollama/ollama:0.40.17
+  ports:
+    - "127.0.0.1:11434:11434"
   volumes:
     - ollama-data:/root/.ollama
 

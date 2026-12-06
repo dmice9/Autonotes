@@ -20,12 +20,13 @@ from PIL import Image
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--persistence", action="store_true")
+    parser.add_argument("--processing-only", action="store_true")
     args = parser.parse_args()
     output = Path("/reports")
     output.mkdir(parents=True, exist_ok=True)
     report = {"sha": os.environ.get("RELEASE_SHA"), "startedAt": datetime.now(timezone.utc).isoformat(),
               "passed": False, "checks": [], "notes": [], "semanticReview": "required"}
-    name = "persistence.json" if args.persistence else "acceptance.json"
+    name = "persistence.json" if args.persistence else ("processing.json" if args.processing_only else "acceptance.json")
     client = httpx.Client(base_url="http://nginx-lb", timeout=60, trust_env=False)
 
     def request(method, path, expected=200, token=None, **kwargs):
@@ -80,7 +81,8 @@ def main():
             other = request("POST", "/auth/register", 201, json=other_credentials)["token"]
             image = Path("/fixtures/lecture.png").read_bytes()
             original = None
-            for index in range(3):
+            count = 1 if args.processing_only else 3
+            for index in range(count):
                 created = upload(owner, f"Release ACID {index + 1}", [image])
                 assert created["status"] == "PROCESSING"
                 assert len(created["images"]) == 1
@@ -90,7 +92,10 @@ def main():
                     assert term.casefold() in detail["recognizedText"].casefold(), f"OCR missing {term}"
                     assert term.casefold() in detail["summaryText"].casefold(), f"Summary missing {term}"
                 original = original or detail
-            passed("FR-4/US-4", {"completed": 3, "termPresence": True, "semanticReview": "required"})
+            passed("FR-4/US-4", {"completed": count, "termPresence": True, "semanticReview": "required"})
+            if args.processing_only:
+                report["passed"] = True
+                return
             multiple = upload(owner, "Release two images", [image, image])
             assert [i["orderIndex"] for i in multiple["images"]] == [0, 1]
             assert len(multiple["images"]) == 2
