@@ -101,10 +101,11 @@ def main():
             assert len(multiple["images"]) == 2
             wait(multiple, owner)
             before = request("GET", "/notes", token=owner)
-            request("POST", "/notes", 400, owner, data={"title": "No files"})
+            request("POST", "/notes", 400, owner, files={"title": (None, "No files")})
+            request("POST", "/notes", 415, owner, data={"title": "No files"})
             after = request("GET", "/notes", token=owner)
             assert after["totalElements"] == before["totalElements"]
-            passed("FR-3/US-3", {"singleImage": True, "twoImagesInOrder": True, "missingFiles": 400, "noExtraNote": True})
+            passed("FR-3/US-3", {"singleImage": True, "twoImagesInOrder": True, "missingFiles": 400, "unsupportedContentType": 415, "noExtraNote": True})
             foreign = upload(other, "Other owner's note", [image])
             wait(foreign, other)
             listed = request("GET", "/notes", token=owner)
