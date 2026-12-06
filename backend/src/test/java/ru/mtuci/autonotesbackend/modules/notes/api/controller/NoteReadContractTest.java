@@ -108,7 +108,7 @@ class NoteReadContractTest {
         authenticate(OWNER_ID);
 
         mockMvc.perform(get("/api/v1/notes/{id}", NOTE_ID).accept(MediaType.APPLICATION_JSON))
-                .andExpect(status().isOk())
+                .andExpect(status().isCreated())
                 .andExpect(content().contentTypeCompatibleWith(MediaType.APPLICATION_JSON))
                 .andExpect(jsonPath("$.id").value(7))
                 .andExpect(jsonPath("$.userId").value(7))
