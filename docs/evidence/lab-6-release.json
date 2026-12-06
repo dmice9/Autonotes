@@ -1,0 +1,641 @@
+{
+  "date": "2026-12-06",
+  "codeSha": "bd3622f2a11a2b441b11cfd0369a9d00d0645e8c",
+  "finalMainVerificationPending": true,
+  "environment": {
+    "os": "Windows 11",
+    "ramGiB": 32,
+    "gpu": "RTX 5070 12 GiB",
+    "docker": "29.9.3",
+    "compose": "v5.7.0",
+    "models": {
+      "models": [
+        {
+          "name": "qwen2.5vl:3b",
+          "model": "qwen2.5vl:3b",
+          "modified_at": "2026-12-06T18:45:53.754742138Z",
+          "size": 3200627168,
+          "digest": "fb90415cde1ef08aa669ae74b082d49b158729b6db1ab183c941417d507e71a1",
+          "details": {
+            "parent_model": "",
+            "format": "gguf",
+            "family": "qwen25vl",
+            "families": [
+              "qwen25vl"
+            ],
+            "parameter_size": "3.8B",
+            "quantization_level": "Q4_K_M",
+            "context_length": 128000,
+            "embedding_length": 2048,
+            "runner": "ggml"
+          },
+          "capabilities": [
+            "completion",
+            "vision"
+          ]
+        }
+      ]
+    }
+  },
+  "contractTests": {
+    "negative": {
+      "name": "ru.mtuci.autonotesbackend.modules.notes.api.controller.NoteReadContractTest",
+      "tests": "2",
+      "skipped": "0",
+      "failures": "1",
+      "errors": "0",
+      "timestamp": "2026-12-06T18:46:03.672Z",
+      "hostname": "73af9815fd23",
+      "time": "2.42"
+    },
+    "positiveCleanClone": {
+      "name": "ru.mtuci.autonotesbackend.modules.notes.api.controller.NoteReadContractTest",
+      "tests": "2",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-12-06T18:57:15.221Z",
+      "hostname": "9bda944411e3",
+      "time": "2.827"
+    },
+    "negativeCi": "https://github.com/dmice9/Autonotes/actions/runs/47687153721",
+    "positiveCi": "https://github.com/dmice9/Autonotes/actions/runs/47688165724",
+    "negativeExitCode": 1,
+    "positiveExitCode": 0,
+    "consecutiveLocalPositiveRuns": 2
+  },
+  "beforeUniformGuard": {
+    "detail": {
+      "id": 32,
+      "userId": 29,
+      "title": "Unreadable white image",
+      "images": [
+        {
+          "id": 34,
+          "originalFileName": "page-1.png",
+          "orderIndex": 0,
+          "fileSizeBytes": 1946
+        }
+      ],
+      "status": "COMPLETED",
+      "recognizedText": "Это страница 1 из 1. Верни только текст с этой страницы.",
+      "summaryText": "- Page 1 of 1\n- No additional information provided",
+      "createdAt": "2026-12-06T18:52:49.554985Z",
+      "updatedAt": "2026-12-06T18:52:50.574613Z"
+    },
+    "seconds": 2.02
+  },
+  "gpu": {
+    "sha": "bd3622f2a11a2b441b11cfd0369a9d00d0645e8c",
+    "startedAt": "2026-12-06T18:55:10.987668+00:00",
+    "passed": true,
+    "checks": [
+      {
+        "check": "FR-1/US-1",
+        "actual": {
+          "created": 201,
+          "duplicate": 409
+        },
+        "passed": true
+      },
+      {
+        "check": "FR-2/US-2",
+        "actual": {
+          "login": 200,
+          "wrongPassword": 401,
+          "noTokenOnFailure": true
+        },
+        "passed": true
+      },
+      {
+        "check": "FR-4/US-4",
+        "actual": {
+          "completed": 3,
+          "termPresence": true,
+          "semanticReview": "required"
+        },
+        "passed": true
+      },
+      {
+        "check": "FR-3/US-3",
+        "actual": {
+          "singleImage": true,
+          "twoImagesInOrder": true,
+          "missingFiles": 400,
+          "unsupportedContentType": 415,
+          "noExtraNote": true
+        },
+        "passed": true
+      },
+      {
+        "check": "FR-5/US-5",
+        "actual": {
+          "ownNotesPresent": true,
+          "foreignNoteAbsent": true
+        },
+        "passed": true
+      },
+      {
+        "check": "FR-6/US-6/NFR-2",
+        "actual": {
+          "owner": 200,
+          "anonymous": 401,
+          "otherRead": 404,
+          "otherDelete": 404,
+          "unchanged": true
+        },
+        "passed": true
+      },
+      {
+        "check": "FR-7/US-7",
+        "actual": {
+          "deleted": 204,
+          "deletedGet": 404,
+          "absentFromList": true,
+          "otherOwnNotePreserved": true
+        },
+        "passed": true
+      },
+      {
+        "check": "FR-4/error",
+        "actual": {
+          "status": "FAILED",
+          "errorSaved": true,
+          "get": 200
+        },
+        "passed": true
+      }
+    ],
+    "notes": [
+      {
+        "detail": {
+          "id": 33,
+          "userId": 31,
+          "title": "Release ACID 1",
+          "images": [
+            {
+              "id": 35,
+              "originalFileName": "page-1.png",
+              "orderIndex": 0,
+              "fileSizeBytes": 51725
+            }
+          ],
+          "status": "COMPLETED",
+          "recognizedText": "## DATABASE TRANSACTIONS\n\nA transaction groups several database operations.\n\nAtomicity means all operations succeed or none do.\n\nConsistency preserves the rules of the database.\n\nIsolation separates concurrent transactions.\n\nDurability keeps committed changes after restart.\n\nCOMMIT saves changes. ROLLBACK cancels changes.",
+          "summaryText": "- **Atomicity**: Ensures all operations succeed or none do.\n- **Consistency**: Maintains database rules.\n- **Isolation**: Separates concurrent transactions.\n- **Durability**: Keeps committed changes after restart.\n- **COMMIT**: Saves changes.\n- **ROLLBACK**: Cancels changes.",
+          "createdAt": "2026-12-06T18:55:11.297828Z",
+          "updatedAt": "2026-12-06T18:55:12.828309Z"
+        },
+        "seconds": 2.02
+      },
+      {
+        "detail": {
+          "id": 34,
+          "userId": 31,
+          "title": "Release ACID 2",
+          "images": [
+            {
+              "id": 36,
+              "originalFileName": "page-1.png",
+              "orderIndex": 0,
+              "fileSizeBytes": 51725
+            }
+          ],
+          "status": "COMPLETED",
+          "recognizedText": "## DATABASE TRANSACTIONS\n\nA transaction groups several database operations.\n\nAtomicity means all operations succeed or none do.\n\nConsistency preserves the rules of the database.\n\nIsolation separates concurrent transactions.\n\nDurability keeps committed changes after restart.\n\nCOMMIT saves changes. ROLLBACK cancels changes.",
+          "summaryText": "- **Atomicity**: Ensures all operations succeed or none do.\n- **Consistency**: Maintains database rules.\n- **Isolation**: Separates concurrent transactions.\n- **Durability**: Keeps committed changes after restart.\n- **COMMIT**: Saves changes.\n- **ROLLBACK**: Cancels changes.",
+          "createdAt": "2026-12-06T18:55:13.335161Z",
+          "updatedAt": "2026-12-06T18:55:14.800079Z"
+        },
+        "seconds": 2.01
+      },
+      {
+        "detail": {
+          "id": 35,
+          "userId": 31,
+          "title": "Release ACID 3",
+          "images": [
+            {
+              "id": 37,
+              "originalFileName": "page-1.png",
+              "orderIndex": 0,
+              "fileSizeBytes": 51725
+            }
+          ],
+          "status": "COMPLETED",
+          "recognizedText": "## DATABASE TRANSACTIONS\n\nA transaction groups several database operations.\n\nAtomicity means all operations succeed or none do.\n\nConsistency preserves the rules of the database.\n\nIsolation separates concurrent transactions.\n\nDurability keeps committed changes after restart.\n\nCOMMIT saves changes. ROLLBACK cancels changes.",
+          "summaryText": "- **Atomicity**: Ensures all operations succeed or none do.\n- **Consistency**: Maintains database rules.\n- **Isolation**: Separates concurrent transactions.\n- **Durability**: Keeps committed changes after restart.\n- **COMMIT**: Saves changes.\n- **ROLLBACK**: Cancels changes.",
+          "createdAt": "2026-12-06T18:55:15.368496Z",
+          "updatedAt": "2026-12-06T18:55:16.862618Z"
+        },
+        "seconds": 2.02
+      },
+      {
+        "detail": {
+          "id": 36,
+          "userId": 31,
+          "title": "Release two images",
+          "images": [
+            {
+              "id": 38,
+              "originalFileName": "page-1.png",
+              "orderIndex": 0,
+              "fileSizeBytes": 51725
+            },
+            {
+              "id": 39,
+              "originalFileName": "page-2.png",
+              "orderIndex": 1,
+              "fileSizeBytes": 51725
+            }
+          ],
+          "status": "COMPLETED",
+          "recognizedText": "## DATABASE TRANSACTIONS\n\nA transaction groups several database operations.\n\nAtomicity means all operations succeed or none do.\n\nConsistency preserves the rules of the database.\n\nIsolation separates concurrent transactions.\n\nDurability keeps committed changes after restart.\n\nCOMMIT saves changes. ROLLBACK cancels changes.\n\n---\n\n## DATABASE TRANSACTIONS\n\nA transaction groups several database operations.\n\nAtomicity means all operations succeed or none do.\n\nConsistency preserves the rules of the database.\n\nIsolation separates concurrent transactions.\n\nDurability keeps committed changes after restart.\n\nCOMMIT saves changes. ROLLBACK cancels changes.",
+          "summaryText": "- **DATABASE TRANSACTIONS**\n  - **Atomicity**: Ensures all operations succeed or none do.\n  - **Consistency**: Preserves database rules.\n  - **Isolation**: Separates concurrent transactions.\n  - **Durability**: Keeps committed changes after restart.\n  - **COMMIT**: Saves changes.\n  - **ROLLBACK**: Cancels changes.",
+          "createdAt": "2026-12-06T18:55:17.426614Z",
+          "updatedAt": "2026-12-06T18:55:19.318341Z"
+        },
+        "seconds": 2.02
+      },
+      {
+        "detail": {
+          "id": 37,
+          "userId": 32,
+          "title": "Other owner's note",
+          "images": [
+            {
+              "id": 40,
+              "originalFileName": "page-1.png",
+              "orderIndex": 0,
+              "fileSizeBytes": 51725
+            }
+          ],
+          "status": "COMPLETED",
+          "recognizedText": "## DATABASE TRANSACTIONS\n\nA transaction groups several database operations.\n\nAtomicity means all operations succeed or none do.\n\nConsistency preserves the rules of the database.\n\nIsolation separates concurrent transactions.\n\nDurability keeps committed changes after restart.\n\nCOMMIT saves changes. ROLLBACK cancels changes.",
+          "summaryText": "- **Atomicity**: Ensures all operations succeed or none do.\n- **Consistency**: Maintains database rules.\n- **Isolation**: Separates concurrent transactions.\n- **Durability**: Keeps committed changes after restart.\n- **COMMIT**: Saves changes.\n- **ROLLBACK**: Cancels changes.",
+          "createdAt": "2026-12-06T18:55:19.491918Z",
+          "updatedAt": "2026-12-06T18:55:20.856869Z"
+        },
+        "seconds": 2.01
+      },
+      {
+        "detail": {
+          "id": 38,
+          "userId": 31,
+          "title": "Unreadable white image",
+          "images": [
+            {
+              "id": 41,
+              "originalFileName": "page-1.png",
+              "orderIndex": 0,
+              "fileSizeBytes": 1946
+            }
+          ],
+          "status": "FAILED",
+          "recognizedText": null,
+          "summaryText": "Processing failed: На изображениях нет видимого текста: все страницы однотонные.",
+          "createdAt": "2026-12-06T18:55:21.589267Z",
+          "updatedAt": "2026-12-06T18:55:22.090793Z"
+        },
+        "seconds": 2.02
+      }
+    ],
+    "semanticReview": "required",
+    "finishedAt": "2026-12-06T18:55:23.618380+00:00"
+  },
+  "cpu": {
+    "sha": "bd3622f2a11a2b441b11cfd0369a9d00d0645e8c",
+    "startedAt": "2026-12-06T18:57:43.561073+00:00",
+    "passed": true,
+    "checks": [
+      {
+        "check": "FR-1/US-1",
+        "actual": {
+          "created": 201,
+          "duplicate": 409
+        },
+        "passed": true
+      },
+      {
+        "check": "FR-2/US-2",
+        "actual": {
+          "login": 200,
+          "wrongPassword": 401,
+          "noTokenOnFailure": true
+        },
+        "passed": true
+      },
+      {
+        "check": "FR-4/US-4",
+        "actual": {
+          "completed": 1,
+          "termPresence": true,
+          "semanticReview": "required"
+        },
+        "passed": true
+      }
+    ],
+    "notes": [
+      {
+        "detail": {
+          "id": 39,
+          "userId": 33,
+          "title": "Release ACID 1",
+          "images": [
+            {
+              "id": 42,
+              "originalFileName": "page-1.png",
+              "orderIndex": 0,
+              "fileSizeBytes": 51725
+            }
+          ],
+          "status": "COMPLETED",
+          "recognizedText": "## DATABASE TRANSACTIONS\n\nA transaction groups several database operations.\n\nAtomicity means all operations succeed or none do.\n\nConsistency preserves the rules of the database.\n\nIsolation separates concurrent transactions.\n\nDurability keeps committed changes after restart.\n\nCOMMIT saves changes. ROLLBACK cancels changes.",
+          "summaryText": "- **Atomicity**: Ensures all operations succeed or none do.\n- **Consistency**: Maintains database rules.\n- **Isolation**: Separates concurrent transactions.\n- **Durability**: Keeps committed changes after restart.\n- **COMMIT**: Saves changes.\n- **ROLLBACK**: Cancels changes.",
+          "createdAt": "2026-12-06T18:57:44.114424Z",
+          "updatedAt": "2026-12-06T18:58:20.020582Z"
+        },
+        "seconds": 36.34
+      }
+    ],
+    "semanticReview": "required",
+    "finishedAt": "2026-12-06T18:58:20.477585+00:00"
+  },
+  "persistence": {
+    "sha": "bd3622f2a11a2b441b11cfd0369a9d00d0645e8c",
+    "startedAt": "2026-12-06T18:57:41.259351+00:00",
+    "passed": true,
+    "checks": [
+      {
+        "check": "NFR-3",
+        "actual": {
+          "noteId": 33,
+          "unchanged": true,
+          "login": true
+        },
+        "passed": true
+      }
+    ],
+    "notes": [],
+    "semanticReview": "not applicable",
+    "finishedAt": "2026-12-06T18:57:41.657183+00:00"
+  },
+  "cleanClone": {
+    "gitState": "detached at codeSha",
+    "project": "autonotes-lab6-check",
+    "newDataVolumes": true,
+    "modelDownloadedByCompose": true,
+    "testsRunBeforeApp": true,
+    "result": {
+      "sha": "bd3622f2a11a2b441b11cfd0369a9d00d0645e8c",
+      "startedAt": "2026-12-06T19:03:04.729782+00:00",
+      "passed": true,
+      "checks": [
+        {
+          "check": "FR-1/US-1",
+          "actual": {
+            "created": 201,
+            "duplicate": 409
+          },
+          "passed": true
+        },
+        {
+          "check": "FR-2/US-2",
+          "actual": {
+            "login": 200,
+            "wrongPassword": 401,
+            "noTokenOnFailure": true
+          },
+          "passed": true
+        },
+        {
+          "check": "FR-4/US-4",
+          "actual": {
+            "completed": 3,
+            "termPresence": true,
+            "semanticReview": "required"
+          },
+          "passed": true
+        },
+        {
+          "check": "FR-3/US-3",
+          "actual": {
+            "singleImage": true,
+            "twoImagesInOrder": true,
+            "missingFiles": 400,
+            "unsupportedContentType": 415,
+            "noExtraNote": true
+          },
+          "passed": true
+        },
+        {
+          "check": "FR-5/US-5",
+          "actual": {
+            "ownNotesPresent": true,
+            "foreignNoteAbsent": true
+          },
+          "passed": true
+        },
+        {
+          "check": "FR-6/US-6/NFR-2",
+          "actual": {
+            "owner": 200,
+            "anonymous": 401,
+            "otherRead": 404,
+            "otherDelete": 404,
+            "unchanged": true
+          },
+          "passed": true
+        },
+        {
+          "check": "FR-7/US-7",
+          "actual": {
+            "deleted": 204,
+            "deletedGet": 404,
+            "absentFromList": true,
+            "otherOwnNotePreserved": true
+          },
+          "passed": true
+        },
+        {
+          "check": "FR-4/error",
+          "actual": {
+            "status": "FAILED",
+            "errorSaved": true,
+            "get": 200
+          },
+          "passed": true
+        }
+      ],
+      "notes": [
+        {
+          "detail": {
+            "id": 1,
+            "userId": 1,
+            "title": "Release ACID 1",
+            "images": [
+              {
+                "id": 1,
+                "originalFileName": "page-1.png",
+                "orderIndex": 0,
+                "fileSizeBytes": 51725
+              }
+            ],
+            "status": "COMPLETED",
+            "recognizedText": "## DATABASE TRANSACTIONS\n\nA transaction groups several database operations.\n\nAtomicity means all operations succeed or none do.\n\nConsistency preserves the rules of the database.\n\nIsolation separates concurrent transactions.\n\nDurability keeps committed changes after restart.\n\nCOMMIT saves changes. ROLLBACK cancels changes.",
+            "summaryText": "- **Atomicity**: Ensures all operations succeed or none do.\n- **Consistency**: Maintains database rules.\n- **Isolation**: Separates concurrent transactions.\n- **Durability**: Keeps committed changes after restart.\n- **COMMIT**: Saves changes.\n- **ROLLBACK**: Cancels changes.",
+            "createdAt": "2026-12-06T19:03:05.468358Z",
+            "updatedAt": "2026-12-06T19:04:03.049478Z"
+          },
+          "seconds": 58.4
+        },
+        {
+          "detail": {
+            "id": 2,
+            "userId": 1,
+            "title": "Release ACID 2",
+            "images": [
+              {
+                "id": 2,
+                "originalFileName": "page-1.png",
+                "orderIndex": 0,
+                "fileSizeBytes": 51725
+              }
+            ],
+            "status": "COMPLETED",
+            "recognizedText": "## DATABASE TRANSACTIONS\n\nA transaction groups several database operations.\n\nAtomicity means all operations succeed or none do.\n\nConsistency preserves the rules of the database.\n\nIsolation separates concurrent transactions.\n\nDurability keeps committed changes after restart.\n\nCOMMIT saves changes. ROLLBACK cancels changes.",
+            "summaryText": "- **Atomicity**: Ensures all operations succeed or none do.\n- **Consistency**: Maintains database rules.\n- **Isolation**: Separates concurrent transactions.\n- **Durability**: Keeps committed changes after restart.\n- **COMMIT**: Saves changes.\n- **ROLLBACK**: Cancels changes.",
+            "createdAt": "2026-12-06T19:04:03.901981Z",
+            "updatedAt": "2026-12-06T19:04:05.257717Z"
+          },
+          "seconds": 2.02
+        },
+        {
+          "detail": {
+            "id": 3,
+            "userId": 1,
+            "title": "Release ACID 3",
+            "images": [
+              {
+                "id": 3,
+                "originalFileName": "page-1.png",
+                "orderIndex": 0,
+                "fileSizeBytes": 51725
+              }
+            ],
+            "status": "COMPLETED",
+            "recognizedText": "## DATABASE TRANSACTIONS\n\nA transaction groups several database operations.\n\nAtomicity means all operations succeed or none do.\n\nConsistency preserves the rules of the database.\n\nIsolation separates concurrent transactions.\n\nDurability keeps committed changes after restart.\n\nCOMMIT saves changes. ROLLBACK cancels changes.",
+            "summaryText": "- **Atomicity**: Ensures all operations succeed or none do.\n- **Consistency**: Maintains database rules.\n- **Isolation**: Separates concurrent transactions.\n- **Durability**: Keeps committed changes after restart.\n- **COMMIT**: Saves changes.\n- **ROLLBACK**: Cancels changes.",
+            "createdAt": "2026-12-06T19:04:05.942601Z",
+            "updatedAt": "2026-12-06T19:04:07.301251Z"
+          },
+          "seconds": 2.02
+        },
+        {
+          "detail": {
+            "id": 4,
+            "userId": 1,
+            "title": "Release two images",
+            "images": [
+              {
+                "id": 4,
+                "originalFileName": "page-1.png",
+                "orderIndex": 0,
+                "fileSizeBytes": 51725
+              },
+              {
+                "id": 5,
+                "originalFileName": "page-2.png",
+                "orderIndex": 1,
+                "fileSizeBytes": 51725
+              }
+            ],
+            "status": "COMPLETED",
+            "recognizedText": "## DATABASE TRANSACTIONS\n\nA transaction groups several database operations.\n\nAtomicity means all operations succeed or none do.\n\nConsistency preserves the rules of the database.\n\nIsolation separates concurrent transactions.\n\nDurability keeps committed changes after restart.\n\nCOMMIT saves changes. ROLLBACK cancels changes.\n\n---\n\n## DATABASE TRANSACTIONS\n\nA transaction groups several database operations.\n\nAtomicity means all operations succeed or none do.\n\nConsistency preserves the rules of the database.\n\nIsolation separates concurrent transactions.\n\nDurability keeps committed changes after restart.\n\nCOMMIT saves changes. ROLLBACK cancels changes.",
+            "summaryText": "- **DATABASE TRANSACTIONS**\n  - **Atomicity**: All operations succeed or none do.\n  - **Consistency**: Preserves database rules.\n  - **Isolation**: Separates concurrent transactions.\n  - **Durability**: Keeps committed changes after restart.\n  - **COMMIT**: Saves changes.\n  - **ROLLBACK**: Cancels changes.",
+            "createdAt": "2026-12-06T19:04:07.994524Z",
+            "updatedAt": "2026-12-06T19:04:09.75159Z"
+          },
+          "seconds": 2.02
+        },
+        {
+          "detail": {
+            "id": 5,
+            "userId": 2,
+            "title": "Other owner's note",
+            "images": [
+              {
+                "id": 6,
+                "originalFileName": "page-1.png",
+                "orderIndex": 0,
+                "fileSizeBytes": 51725
+              }
+            ],
+            "status": "COMPLETED",
+            "recognizedText": "## DATABASE TRANSACTIONS\n\nA transaction groups several database operations.\n\nAtomicity means all operations succeed or none do.\n\nConsistency preserves the rules of the database.\n\nIsolation separates concurrent transactions.\n\nDurability keeps committed changes after restart.\n\nCOMMIT saves changes. ROLLBACK cancels changes.",
+            "summaryText": "- **Atomicity**: Ensures all operations succeed or none do.\n- **Consistency**: Maintains database rules.\n- **Isolation**: Separates concurrent transactions.\n- **Durability**: Keeps committed changes after restart.\n- **COMMIT**: Saves changes.\n- **ROLLBACK**: Cancels changes.",
+            "createdAt": "2026-12-06T19:04:10.103982Z",
+            "updatedAt": "2026-12-06T19:04:11.292688Z"
+          },
+          "seconds": 2.02
+        },
+        {
+          "detail": {
+            "id": 6,
+            "userId": 1,
+            "title": "Unreadable white image",
+            "images": [
+              {
+                "id": 7,
+                "originalFileName": "page-1.png",
+                "orderIndex": 0,
+                "fileSizeBytes": 1946
+              }
+            ],
+            "status": "FAILED",
+            "recognizedText": null,
+            "summaryText": "Processing failed: На изображениях нет видимого текста: все страницы однотонные.",
+            "createdAt": "2026-12-06T19:04:12.2293Z",
+            "updatedAt": "2026-12-06T19:04:12.524456Z"
+          },
+          "seconds": 2.02
+        }
+      ],
+      "semanticReview": "required",
+      "finishedAt": "2026-12-06T19:04:14.271246+00:00"
+    }
+  },
+  "initializerFailure": {
+    "endpoint": "http://127.0.0.1:1",
+    "timeoutBudgetSec": 1,
+    "exitCode": 1,
+    "observedError": "TimeoutError: Ollama did not become ready"
+  },
+  "qualityReview": {
+    "method": "Compared saved source and summary texts against lecture.txt",
+    "gpuAndCleanClone": {
+      "acidMeaningsCorrect": true,
+      "commitRollbackCorrect": true,
+      "language": "English",
+      "noInventedFacts": true
+    },
+    "cpu": {
+      "acidMeaningsCorrect": true,
+      "commitRollbackCorrect": true,
+      "language": "English"
+    },
+    "scope": "Controlled fixture only; not a universal model accuracy guarantee"
+  },
+  "componentTests": {
+    "backendCi": {
+      "tests": 93,
+      "passed": 93,
+      "skipped": 0,
+      "failed": 0
+    },
+    "ml": {
+      "tests": 36,
+      "passed": 36
+    }
+  }
+}
