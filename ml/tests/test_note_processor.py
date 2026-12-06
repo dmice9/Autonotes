@@ -1,14 +1,16 @@
 import base64
+import io
 from unittest.mock import MagicMock
 
 import pytest
+from PIL import Image
 
 from ml.llm.exceptions import OllamaServiceError
 from ml.pipeline.note_processor import NoteProcessor
 from ml.schemas.events import NoteProcessingEvent
 
 _TINY_PNG = base64.b64decode(
-    "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg=="
+    "iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAIAAACQkWg2AAAAU0lEQVR4nJXN0QpAIQgD0Ln//+ddKIio1F1f1MHRACAJdlFSRPwAGB98w9l8wzWZhvviGB57a3hHteEzLQyzS5lhBjLDAjxNA27Tg8NYYDcuWOYDLL4wHSVYyIYAAAAASUVORK5CYII="
 )
 
 
@@ -17,6 +19,39 @@ def _settings(*, enable_summary: bool = False):
         ollama_enable_summary=enable_summary,
         ollama_multi_image_mode="sequential",
     )
+
+
+def _blank_png():
+    buffer = io.BytesIO()
+    Image.new("RGB", (640, 480), "white").save(buffer, format="PNG")
+    return buffer.getvalue()
+
+
+def test_uniform_images_fail_without_model_call():
+    s3 = MagicMock()
+    s3.download_objects.return_value = [_blank_png(), _blank_png()]
+    ollama = MagicMock()
+    result = NoteProcessor(s3, ollama, _settings()).process(
+        NoteProcessingEvent(note_id=18, bucket_name="b", file_paths=["blank1.png", "blank2.png"])
+    )
+    assert result.status == "FAILED"
+    assert "однотонные" in result.error_message
+    assert result.recognized_text is None
+    assert result.summary_text is None
+    ollama.chat_vision.assert_not_called()
+    ollama.chat_text.assert_not_called()
+
+
+def test_blank_page_does_not_reject_other_page_with_content():
+    s3 = MagicMock()
+    s3.download_objects.return_value = [_blank_png(), _TINY_PNG]
+    ollama = MagicMock()
+    ollama.chat_vision.return_value = "Recognized lecture text"
+    result = NoteProcessor(s3, ollama, _settings()).process(
+        NoteProcessingEvent(note_id=19, bucket_name="b", file_paths=["blank.png", "text.png"])
+    )
+    assert result.status == "COMPLETED"
+    ollama.chat_vision.assert_called_once()
 
 
 def test_process_success():

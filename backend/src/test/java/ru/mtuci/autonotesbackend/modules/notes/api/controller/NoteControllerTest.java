@@ -5,6 +5,7 @@ import static org.hamcrest.Matchers.hasSize;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.multipart;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
@@ -37,6 +38,36 @@ import software.amazon.awssdk.services.s3.model.DeleteObjectRequest;
 import software.amazon.awssdk.services.s3.model.HeadObjectRequest;
 
 class NoteControllerTest extends BaseIntegrationTest {
+
+    @Test
+    void uploadNote_withoutFiles_shouldRejectWithoutCreatingNote() throws Exception {
+        createUserInDb("missing-files-user", "missing-files@test.com");
+        String token = loginAndGetToken("missing-files-user");
+        long countBefore = noteRepository.count();
+
+        mockMvc.perform(multipart("/api/v1/notes")
+                        .part(new MockPart("title", "No files".getBytes()))
+                        .header("Authorization", "Bearer " + token))
+                .andExpect(status().isBadRequest());
+
+        assertThat(noteRepository.count()).isEqualTo(countBefore);
+    }
+
+    @Test
+    void uploadNote_withUnsupportedContentType_shouldReturn415() throws Exception {
+        createUserInDb("wrong-content-user", "wrong-content@test.com");
+        String token = loginAndGetToken("wrong-content-user");
+        long countBefore = noteRepository.count();
+
+        mockMvc.perform(post("/api/v1/notes")
+                        .contentType(MediaType.APPLICATION_FORM_URLENCODED)
+                        .content("title=No+files")
+                        .header("Authorization", "Bearer " + token))
+                .andExpect(status().isUnsupportedMediaType())
+                .andExpect(jsonPath("$.status").value(415));
+
+        assertThat(noteRepository.count()).isEqualTo(countBefore);
+    }
 
     private final List<String> uploadedFilePaths = new ArrayList<>();
 

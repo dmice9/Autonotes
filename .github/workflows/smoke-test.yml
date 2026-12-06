@@ -12,7 +12,7 @@ jobs:
           cp .env.example .env
           grep -v '^#' .env | grep -v '^$' >> "$GITHUB_ENV"
       - name: Start Docker Compose
-        run: docker compose up --build -d
+        run: docker compose up --build -d --wait --wait-timeout 1800 app
       - name: Wait for backend readiness
         run: |
           for i in {1..12}; do
@@ -38,3 +38,7 @@ jobs:
       - name: Print Docker Logs on Failure
         if: failure()
         run: docker compose logs
+
+      - name: Stop services
+        if: always()
+        run: docker compose down

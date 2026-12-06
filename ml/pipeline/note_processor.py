@@ -8,6 +8,7 @@ from typing import Callable, Literal, Optional
 from ml.llm.exceptions import OllamaServiceError
 from ml.llm.ollama_client import OllamaClient
 from ml.pipeline.image_prep import (
+    is_uniform_image,
     prepare_images_for_vision,
     prepare_images_for_vision_png,
 )
@@ -72,6 +73,8 @@ class NoteProcessor:
                 return self._failed(note_id, "No image files provided")
 
             raw_images = self._s3.download_objects(event.bucket_name, event.file_paths)
+            if raw_images and all(is_uniform_image(image) for image in raw_images):
+                return self._failed(note_id, "На изображениях нет видимого текста: все страницы однотонные.")
             recognized_text, ocr_error = self._recognize_text_with_fallbacks(raw_images, note_id)
             if ocr_error:
                 return self._failed(note_id, ocr_error)
@@ -195,10 +198,13 @@ class NoteProcessor:
         if not self._settings.ollama_enable_summary:
             return recognized_text
 
+        source_items = "\n".join(
+            f"[{index}] {line}" for index, line in enumerate(recognized_text.splitlines(), start=1) if line.strip()
+        )
         for template in (SUMMARY_USER_TEMPLATE, SUMMARY_RETRY_USER_TEMPLATE):
             summary = self._ensure_math_delimiters(
                 self._ollama.chat_text(
-                    template.format(recognized_text=recognized_text),
+                    template.format(recognized_text=source_items),
                     system_prompt=SUMMARY_SYSTEM_PROMPT,
                     temperature=0.0,
                 )

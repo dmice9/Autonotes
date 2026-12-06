@@ -9,6 +9,12 @@ JPEG_QUALITY = 90
 VLM_PATCH_SIZE = 28
 
 
+def is_uniform_image(image_bytes: bytes) -> bool:
+    """An exactly uniform image contains no visible text; do not threshold faint writing."""
+    with Image.open(io.BytesIO(image_bytes)) as image:
+        return all(low == high for low, high in image.convert("RGB").getextrema())
+
+
 def prepare_image_for_vision(image_bytes: bytes) -> bytes:
     """Normalize size/format so the vision model reads slides and handwriting better."""
     with Image.open(io.BytesIO(image_bytes)) as img:
