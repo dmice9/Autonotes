@@ -149,7 +149,7 @@ $override = Join-Path $env:TEMP 'autonotes-lab5-unavailable.yml'
 $yaml = "services:`n  ml:`n    environment:`n      OLLAMA_BASE_URL: http://127.0.0.1:1`n      OLLAMA_TIMEOUT_SEC: '5'`n"
 [IO.File]::WriteAllText($override, $yaml, [Text.UTF8Encoding]::new($false))
 try {
-    docker compose --project-directory "$repoRoot" --project-name autonotes -f "$repoRoot\docker-compose.yml" -f "$override" up -d --no-deps --wait ml
+    docker compose --project-directory "$repoRoot" --project-name autonotes -f "$repoRoot\docker-compose.yaml" -f "$override" up -d --no-deps --wait ml
     if ($LASTEXITCODE -ne 0) { throw 'Не удалось подготовить отказ' }
     .\.venv\Scripts\python.exe scripts/check-summary.py failure --runs 1 --report "$env:TEMP\autonotes-lab5-failure.json"
     if ($LASTEXITCODE -ne 0) { throw 'Проверка отказа не прошла' }

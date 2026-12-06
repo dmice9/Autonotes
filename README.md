@@ -22,94 +22,75 @@ React SPA → Nginx → Spring Boot API. PostgreSQL хранит пользов�
 
 ## Запуск
 
-### Подготовка среды
+Для выпуска нужны Git и Docker Desktop с Linux-контейнерами и Compose 2.30+. Java, Node.js, Python и отдельная установка Ollama не требуются. Проверяемая среда: Windows 11, 32 ГиБ RAM, RTX 5070 12 ГиБ. Для GPU нужен настроенный доступ NVIDIA из Docker/WSL2.
 
-Нужны Git, Windows PowerShell 5.1 или PowerShell 7, работающий Docker Desktop с Linux-контейнерами и Compose v2+. Для основного сценария нужны Ollama и загруженная vision-модель. Подготовленный MinIO-образ рассчитан на amd64. Java, Node и Python на хост для Docker-запуска не требуются.
+### Подготовка
 
-Среду готовят один раз. Проверено на Windows, 32 ГиБ RAM и RTX 5070 с 12 ГиБ VRAM; минимальные требования отдельно не определяли. Для образов нужно несколько гигабайт, для модели — около 3,2 ГБ. CPU-режим не проверяли.
-
-Вариант для NVIDIA GPU: отдельный официальный контейнер Ollama. На Windows требуется работающий GPU в Docker Desktop/WSL2. Подготовка:
-
-```powershell
-docker run -d --gpus all --name autonotes-lab1-ollama -v autonotes-lab1-ollama:/root/.ollama -p 127.0.0.1:11434:11434 ollama/ollama:0.40.17
-docker exec autonotes-lab1-ollama ollama pull qwen2.5vl:3b
-```
-
-При повторном использовании уже созданного контейнера: `docker start autonotes-lab1-ollama`. Не выполнять повторно `docker run` с тем же именем. Если используется установленная Ollama, достаточно запущенного сервера и `ollama pull qwen2.5vl:3b`; его доступность из Docker проверит сценарий запуска.
-
-Для удалённой Ollama используйте собственный доступный адрес, например через Tailscale. Хост модели должен быть включён; доступ с вашей машины и из ML-контейнера обязателен. Подробности — в документации ML. Модель и fallback должны быть загружены; по умолчанию оба поля равны `qwen2.5vl:3b`, поэтому скрытая загрузка 7b не требуется.
-
-### Четыре команды из чистого клона
-
-После подготовки среды:
+Из нового клона:
 
 ```powershell
 git clone https://github.com/dmice9/Autonotes.git
 cd Autonotes
-powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\start.ps1 -OllamaBaseUrl http://host.docker.internal:11434 -OllamaModel qwen2.5vl:3b
-powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\smoke.ps1
+# До слияния ЛР6: git switch lab-6
+Copy-Item .env.example .env
 ```
 
-До слияния ЛР № 1 первая команда для проверки её ветки: `git clone --branch lab-1 https://github.com/dmice9/Autonotes.git`. После слияния используется обычная команда выше. В PowerShell 7 вместо `powershell` можно вызвать `pwsh`.
+CPU используется по умолчанию (`OLLAMA_SERVICE=ollama`). Для вашего NVIDIA GPU добавьте в `.env`:
 
-`ExecutionPolicy Bypass` действует только на этот процесс. Скрипт создаёт `.env`, если его нет, меняет только переданные параметры, проверяет Docker и доступ к модели из ML-контейнера, собирает приложение и ждёт готовности сервисов. Данные при повторном запуске сохраняются.
+```dotenv
+COMPOSE_PROFILES=gpu
+OLLAMA_SERVICE=ollama-gpu
+```
 
-Удалённый сервер задаётся параметром `-OllamaBaseUrl http://АДРЕС:11434`. Для другой изолированной базы можно передать `-ProjectName autonotes-clean`; одновременно два полных стека по умолчанию используют одинаковые порты, поэтому первый нужно остановить без удаления данных.
+Ollama запускается внутри Compose. Первый запуск скачивает `qwen2.5vl:3b` (около 3,2 ГБ) в Docker volume; повторный использует сохранённые веса. Старый контейнер `autonotes-lab1-ollama` для выпуска не нужен. CPU медленнее; ограничение 600 секунд из NFR-4 относится к указанной GPU-среде после подготовки модели.
 
-### Проверка вручную в три шага
+Тестовые отчёты по умолчанию сохраняются в `%TEMP%\autonotes-lab6-contract` на Windows и `/tmp/autonotes-lab6-contract` на Linux. Другой внешний каталог задаётся через `TEST_REPORT_DIR` в `.env`. Не публикуйте рабочий `.env` и токены.
 
-1. Открыть `http://localhost:3000`, зарегистрироваться и войти.
-2. Создать конспект с названием и файлом `tests/fixtures/lecture.png`.
-3. Дождаться состояния «Готов», проверить текст про database transactions и осмысленное краткое содержание; повторно открыть конспект из списка.
-
-`smoke.ps1` проверяет регистрацию, вход, профиль, загрузку, реальный OCR и суммаризацию, список, удаление и ограничения доступа. Ожидаются строки PASS и `passed: true` в `artifacts/lab-1/smoke.json`. Проверка `/health` сама по себе не подтверждает работу OCR.
-
-Таймаут обработки — 600 секунд, меняется через `-TimeoutSec`. Скрипт создаёт технические аккаунты и удаляет только свой тестовый конспект. Пароли и токены не записываются в отчёт; отчёты и `.env` исключены из git.
-
-### Адреса
-
-| Сервис | Адрес |
-|---|---|
-| Приложение | http://localhost:3000 |
-| Backend | http://localhost:8090 |
-| Swagger | http://localhost:8090/swagger-ui.html |
-| ML health | http://localhost:8000/health |
-| MinIO console | http://localhost:9001 |
-| RabbitMQ console | http://localhost:15672 |
-| Prometheus | http://localhost:9090 |
-| Grafana | http://localhost:3001 |
-| Jaeger | http://localhost:16686 |
-| Kibana | http://localhost:5601 |
-
-Пароли шаблона предназначены для локальной учебной среды. Нельзя публиковать реальный `.env` и JWT. Docker frontend использует `/api/v1`; адрес в `.env.example` предназначен также для локальной разработки React через порт 8090.
-
-### Диагностика и остановка
+### Сначала тесты
 
 ```powershell
-docker compose --project-name autonotes ps
-docker compose --project-name autonotes logs --tail 100 backend-1 ml
-docker compose --project-name autonotes down
+docker compose config --quiet
+docker compose run --build --rm -T tests
 ```
 
-`down` без `--volumes` сохраняет данные. Не удаляйте volumes работающих проектов. Если Engine недоступен, запустите Docker Desktop. Если модель не найдена — выполните её pull; если недоступна сеть — проверьте URL и настройки хоста. При ошибке сборки сохраните первую причину, а не только итоговый exit code. Нерешённые проблемы оформляются в issues.
+Ожидается `T-1/T-2: 2 tests passed.` и код завершения 0. Команда заканчивается сама, запускается повторно той же строкой и не поднимает базу или модель. Это два теста контракта из ЛР4; полные backend-, ML- и frontend-проверки остаются в CI. JUnit находится в `junit`, HTML — в `html` внутри каталога отчётов.
 
-### Версии
+### Затем приложение
 
-| Инструмент | Конфигурация |
-|---|---|
-| Java / Spring Boot / Gradle | Temurin 24.0.2+12 / 3.5.7 / Wrapper 8.14.3 |
-| Node.js / npm / React | 22.23.5 / 10.9.9 / 19; точное дерево npm в package-lock.json |
-| Python | 3.12.16 в контейнере; точные пакеты в ml/requirements.txt |
-| Ollama / модель | 0.40.17 / qwen2.5vl:3b |
-| Docker / Compose машины проверки | 29.9.3 / v5.7.0 |
+```powershell
+docker compose up --build app
+```
 
-Образы закреплены по digest в `docs/runtime-images.lock.json`. MinIO собирается из официального бинарника с проверкой SHA-256 — [подробнее](infrastructure/minio/README.md).
+Дождитесь сообщения `Model ready: qwen2.5vl:3b` от `model-init` и готовности `app`. Откройте **http://localhost:3000**. Команда остаётся работать в терминале; дополнительные команды выполняются во втором терминале в том же каталоге.
 
-### Протокол повторного запуска
+Проверьте обычный сценарий: зарегистрируйтесь, создайте конспект с файлом `tests/fixtures/lecture.png`, дождитесь результата и повторно откройте его из списка. Полная таблица приёмки — в [протоколе ЛР6](docs/04-testing.md#лр6-приёмка-выпуска).
 
-23.11.2026 проверили запуск на Windows 11 Pro. Полный E2E прошёл дважды: в рабочей среде (18,19 с обработки) и в чистом клоне `7c222f6` с новыми volumes (9,12 с). Модель и образы использовались из кэша. Это повтор на том же ПК. [Протокол и результаты](docs/lab-1-verification.md).
+Для фонового запуска допустимо `docker compose up --build -d --wait --wait-timeout 1800 app`. Скачивание весов и запуск контейнеров не входят во время обработки заметки.
 
-В ЛР5 исправили перевод терминов на контрольном материале [#7](https://github.com/dmice9/Autonotes/issues/7): summary сохраняет язык источника. [Реальные результаты](docs/04-testing.md#лр5-проверка-cr-1) проверены отдельно: smoke проверяет работу обработки и права доступа, но не точность всех формулировок.
+### Проверка сценариев через API
+
+При работающем приложении:
+
+```powershell
+$env:RELEASE_SHA = git rev-parse HEAD
+docker compose run --build --rm -T verify
+```
+
+Проверяются FR-1–FR-7 на отдельных технических аккаунтах, включая реальные OCR/summary. Итоги сохраняются во внешнем каталоге `%TEMP%\autonotes-lab6-release` (Linux: `/tmp/autonotes-lab6-release`), меняется через `RELEASE_REPORT_DIR`. Файл `acceptance.json` не содержит паролей; `private-state.json` содержит только данные технического аккаунта для проверки перезапуска, его не публикуют. Смысл summary нужно отдельно сверить с `lecture.txt`.
+
+### Остановка и диагностика
+
+```powershell
+docker compose ps
+docker compose logs --tail 100 backend-1 ml model-init
+docker compose down
+```
+
+Остановка без удаления volumes сохраняет учётные записи, заметки, изображения и веса модели. После запуска той же конфигурацией данные остаются доступны. Подробности, проверка сохранности и подготовка демонстрации — в [инструкции развёртывания](docs/05-deployment.md).
+
+Приложение: http://localhost:3000 · API: http://localhost:8090 · Swagger: http://localhost:8090/swagger-ui.html · MinIO: http://localhost:9001 · RabbitMQ: http://localhost:15672.
+
+Дополнительный мониторинг сохранён в профиле `observability`, несколько backend — в `cluster`. Для обычного выпуска эти профили не нужны. При GPU и мониторинге перечисляются оба профиля: `COMPOSE_PROFILES=gpu,observability`. Старые параметры внешней Ollama относятся только к отдельной разработке Python, не к выпускному Compose.
 
 ## Статус требований
 
